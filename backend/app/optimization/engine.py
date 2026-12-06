@@ -38,6 +38,10 @@ class TransferRec:
     distance_km: float
 
 
+def _safe_group(blood_group: str) -> str:
+    return blood_group.replace("+", "pos").replace("-", "neg")
+
+
 def _shortage(node: NodeStock) -> float:
     projected = node.usable + node.incoming
     return max(0.0, node.forecast + node.safety - projected)
@@ -77,11 +81,18 @@ def solve_allocation(nodes: list[NodeStock], weights: dict | None = None) -> tup
 
     for src, dst in pairs:
         key = (src.hospital_id, dst.hospital_id, src.blood_group, dst.blood_group, src.component)
-        x[key] = pulp.LpVariable(f"x_{src.hospital_id}_{dst.hospital_id}_{src.blood_group}_{dst.blood_group}_{src.component}", lowBound=0, cat="Integer")
+        x[key] = pulp.LpVariable(
+            f"x_{src.hospital_id}_{dst.hospital_id}_{_safe_group(src.blood_group)}_{_safe_group(dst.blood_group)}_{src.component}",
+            lowBound=0,
+            cat="Integer",
+        )
 
     for dst in shortages:
         dkey = (dst.hospital_id, dst.blood_group, dst.component)
-        unmet[dkey] = pulp.LpVariable(f"unmet_{dst.hospital_id}_{dst.blood_group}_{dst.component}", lowBound=0)
+        unmet[dkey] = pulp.LpVariable(
+            f"unmet_{dst.hospital_id}_{_safe_group(dst.blood_group)}_{dst.component}",
+            lowBound=0,
+        )
         incoming = pulp.lpSum(
             var
             for key, var in x.items()
@@ -116,7 +127,7 @@ def solve_allocation(nodes: list[NodeStock], weights: dict | None = None) -> tup
             if key[0] == src.hospital_id and key[2] == src.blood_group and key[4] == src.component
         )
         exp_var = pulp.LpVariable(
-            f"exp_left_{src.hospital_id}_{src.blood_group}_{src.component}",
+            f"exp_left_{src.hospital_id}_{_safe_group(src.blood_group)}_{src.component}",
             lowBound=0,
         )
         prob += exp_var >= src.expiring_soon - outgoing

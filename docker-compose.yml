@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: bloodnet
+      POSTGRES_PASSWORD: bloodnet
+      POSTGRES_DB: bloodnet
+    ports:
+      - "5432:5432"
+    volumes:
+      - bloodnet_pg:/var/lib/postgresql/data
+
+volumes:
+  bloodnet_pg:

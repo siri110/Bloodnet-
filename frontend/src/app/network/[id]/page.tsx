@@ -1,19 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import AppShell from "@/components/AppShell";
 import { Badge, Card, SampleBanner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { componentLabel } from "@/lib/format";
 
-export default function HospitalDetailPage() {
+function HospitalDetailContent() {
   const params = useParams<{ id: string }>();
   const [hospital, setHospital] = useState<Record<string, unknown> | null>(null);
   const [batches, setBatches] = useState<any[]>([]);
 
   useEffect(() => {
-    api(`/api/hospitals/${params.id}`).then(setHospital);
+    api<Record<string, unknown>>(`/api/hospitals/${params.id}`).then(setHospital);
     api<any[]>(`/api/inventory/batches?hospital_id=${params.id}`).then(setBatches);
   }, [params.id]);
 
@@ -64,5 +64,13 @@ export default function HospitalDetailPage() {
         </table>
       </Card>
     </AppShell>
+  );
+}
+
+export default function HospitalDetailPage() {
+  return (
+    <Suspense fallback={<div className="p-6 text-sm text-slate-500">Loading hospital…</div>}>
+      <HospitalDetailContent />
+    </Suspense>
   );
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -39,8 +39,17 @@ export default function AppShell({ children, title }: { children: React.ReactNod
   const [notes, setNotes] = useState<{ id: number; title: string; message: string; is_read: boolean }[]>([]);
   const [openNotes, setOpenNotes] = useState(false);
   const [query, setQuery] = useState("");
+  const [dateLabel, setDateLabel] = useState("");
 
   useEffect(() => {
+    setDateLabel(
+      new Date().toLocaleDateString("en-IN", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })
+    );
     if (!getToken()) {
       router.replace("/login");
       return;
@@ -48,17 +57,6 @@ export default function AppShell({ children, title }: { children: React.ReactNod
     api<User>("/api/auth/me").then(setUser).catch(() => router.replace("/login"));
     api<typeof notes>("/api/notifications").then(setNotes).catch(() => undefined);
   }, [router]);
-
-  const dateLabel = useMemo(
-    () =>
-      new Date().toLocaleDateString("en-IN", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      }),
-    []
-  );
 
   return (
     <div className="min-h-screen bg-[#f4f2f1] text-slate-800">

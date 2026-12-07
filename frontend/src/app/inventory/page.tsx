@@ -46,7 +46,7 @@ export default function InventoryPage() {
     blood_group: "O+",
     component: "prbc",
     units: "4",
-    collection_date: new Date().toISOString().slice(0, 10),
+    collection_date: "",
     notes: "",
   });
   const [issue, setIssue] = useState({ blood_group: "O+", component: "prbc", units: "1", hospital_id: "" });
@@ -67,6 +67,7 @@ export default function InventoryPage() {
   }
 
   useEffect(() => {
+    setForm((f) => (f.collection_date ? f : { ...f, collection_date: new Date().toISOString().slice(0, 10) }));
     load().catch((e) => setError(e.message));
   }, []);
 

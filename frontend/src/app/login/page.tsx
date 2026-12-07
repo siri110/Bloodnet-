@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Activity } from "lucide-react";
@@ -7,9 +8,11 @@ import { api, setToken } from "@/lib/api";
 import { Button, Field, inputClass } from "@/components/ui";
 
 const DEMOS = [
-  { role: "Central Administrator", email: "admin@bloodnet.demo" },
-  { role: "Hospital Administrator", email: "hospital@citygeneral.demo" },
-  { role: "Read-only user", email: "viewer@bloodnet.demo" },
+  { role: "Admin Portal (Central)", email: "admin@bloodnet.demo" },
+  { role: "Hospital Portal (City General)", email: "hospital@citygeneral.demo" },
+  { role: "Blood Bank Portal (Metro Central)", email: "bloodbank@bloodnet.demo" },
+  { role: "Donor Portal (O- Donor)", email: "donor@bloodnet.demo" },
+  { role: "Read-only viewer", email: "viewer@bloodnet.demo" },
 ];
 
 export default function LoginPage() {
@@ -46,11 +49,10 @@ export default function LoginPage() {
         </div>
         <div>
           <h1 className="max-w-md text-4xl font-semibold leading-tight">
-            Predictive blood shortage management for a city hospital network.
+            Predictive blood shortage management across hospitals, blood banks, and donors.
           </h1>
           <p className="mt-4 max-w-md text-white/80">
-            Forecast demand, monitor inventory, and recommend FEFO-aware transfers. This login uses labelled demo
-            credentials and sample hospital records.
+            Forecast demand, monitor FEFO inventory, optimize inter-bank transfers, and match eligible donors in real time.
           </p>
         </div>
         <p className="text-sm text-white/70">Academic operations-management demonstration — not a clinical system.</p>
@@ -58,7 +60,7 @@ export default function LoginPage() {
       <div className="flex items-center justify-center bg-[#f4f2f1] p-6">
         <form onSubmit={onSubmit} className="w-full max-w-md rounded-3xl border border-[#eadfdf] bg-white p-8 shadow-sm">
           <p className="text-xs uppercase tracking-[0.2em] text-[#9a4a55]">Secure access</p>
-          <h2 className="mt-2 text-2xl font-semibold">Sign in to the sample console</h2>
+          <h2 className="mt-2 text-2xl font-semibold">Sign in to BloodNet</h2>
           <div className="mt-6 space-y-4">
             <Field label="Email">
               <input className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} type="email" required />
@@ -68,13 +70,16 @@ export default function LoginPage() {
             </Field>
           </div>
           {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
-          <div className="mt-6">
+          <div className="mt-6 flex items-center justify-between gap-3">
             <Button type="submit" disabled={loading}>
               {loading ? "Signing in..." : "Sign in"}
             </Button>
+            <Link href="/register" className="text-sm font-medium text-[#7a1f2b] hover:underline">
+              Register as a Donor →
+            </Link>
           </div>
           <div className="mt-8">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Demo credentials</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Demo portal accounts</p>
             <p className="mt-1 text-xs text-slate-500">Password for every demo role: BloodNet#Demo1</p>
             <div className="mt-3 space-y-2">
               {DEMOS.map((d) => (

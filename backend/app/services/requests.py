@@ -42,10 +42,11 @@ def _facility_expiring_units(db: Session, hospital_id: int, blood_group: str, co
     return sum(usable_units(b) for b in batches if is_expiring_soon(b))
 
 
-def suggest_source(db: Session, dest_hospital_id: int, blood_group: str, component: str, units: int) -> int | None:
+def _best_source_with_qty(db: Session, dest_hospital_id: int, blood_group: str, component: str, units: int) -> tuple[int | None, int]:
     dest = db.get(Hospital, dest_hospital_id)
     hospitals = db.query(Hospital).filter(Hospital.is_active.is_(True), Hospital.id != dest_hospital_id).all()
     best_id: int | None = None
+    best_qty = 0
     best_score = (-1, -1, -1, -1.0)
     for hospital in hospitals:
         dist = haversine_km(
@@ -69,6 +70,12 @@ def suggest_source(db: Session, dest_hospital_id: int, blood_group: str, compone
             if score > best_score:
                 best_score = score
                 best_id = hospital.id
+                best_qty = transferable
+    return best_id, best_qty
+
+
+def suggest_source(db: Session, dest_hospital_id: int, blood_group: str, component: str, units: int) -> int | None:
+    best_id, _ = _best_source_with_qty(db, dest_hospital_id, blood_group, component, units)
     return best_id
 
 
@@ -80,7 +87,9 @@ def _candidate_groups(needed_group: str, component: str):
 def create_request(db: Session, user: User, hospital_id: int, payload) -> BloodRequest:
     from app.services.donors import match_donors_for_request
 
-    suggested = suggest_source(db, hospital_id, payload.blood_group, payload.component, payload.units_requested)
+    suggested, best_transferable = _best_source_with_qty(
+        db, hospital_id, payload.blood_group, payload.component, payload.units_requested
+    )
     req = BloodRequest(
         requesting_hospital_id=hospital_id,
         suggested_source_hospital_id=suggested,
@@ -117,7 +126,7 @@ def create_request(db: Session, user: User, hospital_id: int, payload) -> BloodR
             f"Your {payload.blood_group} requirement (#{req.id}) has been matched with {src_name}.",
             hospital_id=hospital_id,
         )
-    else:
+    if not suggested or best_transferable < payload.units_requested:
         match_donors_for_request(db, req)
     return req
 

@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   Bar,
   BarChart,
@@ -14,18 +16,23 @@ import {
   YAxis,
 } from "recharts";
 import AppShell from "@/components/AppShell";
-import { Badge, Card, Empty, SampleBanner, Stat } from "@/components/ui";
-import { api } from "@/lib/api";
+import { Badge, Button, Card, Empty, SampleBanner, Stat } from "@/components/ui";
+import { api, isBloodBank, isDonor, type User } from "@/lib/api";
 import { componentLabel } from "@/lib/format";
 
 type Overview = {
   is_sample: boolean;
   total_hospitals: number;
+  total_blood_banks: number;
+  total_donors: number;
+  active_donors: number;
   total_available_units: number;
   hospitals_facing_shortages: number;
   hospitals_with_surplus: number;
   units_expiring_soon: number;
   pending_requests: number;
+  emergency_requests: number;
+  active_transfers: number;
   last_inventory_update: string | null;
   group_distribution: { name: string; units: number }[];
   component_distribution: { name: string; units: number }[];
@@ -45,34 +52,98 @@ type Overview = {
 };
 
 export default function OverviewPage() {
+  const router = useRouter();
+  const [user, setUser] = useState<User | null>(null);
   const [data, setData] = useState<Overview | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    api<Overview>("/api/dashboard/overview")
-      .then(setData)
+    api<User>("/api/auth/me")
+      .then((me) => {
+        setUser(me);
+        if (isDonor(me.role)) {
+          router.replace("/donor");
+          return;
+        }
+        return api<Overview>("/api/dashboard/overview").then(setData);
+      })
       .catch((e) => setError(e.message));
+
     const ws = new WebSocket((process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace("http", "ws") + "/ws/inventory");
     ws.onmessage = () => {
       api<Overview>("/api/dashboard/overview").then(setData).catch(() => undefined);
     };
     return () => ws.close();
-  }, []);
+  }, [router]);
+
+  const portalSubtitle = isBloodBank(user?.role)
+    ? `Blood Bank Portal — ${user?.hospital_name || "Blood Bank"}`
+    : user?.role === "hospital_admin"
+    ? `Hospital Portal — ${user?.hospital_name || "Hospital"}`
+    : "Admin & Network Overview";
 
   return (
-    <AppShell title="Overview">
+    <AppShell title={portalSubtitle}>
       <SampleBanner />
       {error && <p className="mb-4 text-sm text-red-700">{error}</p>}
-      {!data && !error && <p className="text-sm text-slate-500">Loading sample network overview…</p>}
+      {!data && !error && <p className="text-sm text-slate-500">Loading network overview…</p>}
       {data && (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            <Stat label="Registered hospitals" value={data.total_hospitals} hint="Sample network" />
+          <div className="mb-5 flex flex-wrap gap-2">
+            {user?.role === "hospital_admin" && (
+              <>
+                <Link href="/requests">
+                  <Button>Raise Blood Request</Button>
+                </Link>
+                <Link href="/network">
+                  <Button variant="ghost">View Nearby Blood Banks</Button>
+                </Link>
+                <Link href="/transfers">
+                  <Button variant="ghost">Track Incoming Transfers</Button>
+                </Link>
+              </>
+            )}
+            {isBloodBank(user?.role) && (
+              <>
+                <Link href="/inventory">
+                  <Button>Manage Inventory & Expiry</Button>
+                </Link>
+                <Link href="/requests">
+                  <Button variant="ghost">Incoming Requests</Button>
+                </Link>
+                <Link href="/transfers">
+                  <Button variant="ghost">Outgoing Transfers</Button>
+                </Link>
+              </>
+            )}
+            {user?.role === "central_admin" && (
+              <>
+                <Link href="/optimization">
+                  <Button>Run Redistribution Optimizer</Button>
+                </Link>
+                <Link href="/alerts">
+                  <Button variant="ghost">Shortage & Expiry Alerts</Button>
+                </Link>
+                <Link href="/donor">
+                  <Button variant="ghost">Donor Directory ({data.active_donors} active)</Button>
+                </Link>
+              </>
+            )}
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <Stat label="Connected hospitals" value={data.total_hospitals} hint={`${data.total_blood_banks} blood bank(s) connected`} />
+            <Stat label="Registered donors" value={data.total_donors} hint={`${data.active_donors} currently available`} />
             <Stat label="Available blood units" value={data.total_available_units} hint="Usable, non-expired" />
-            <Stat label="Hospitals facing shortages" value={data.hospitals_facing_shortages} />
-            <Stat label="Hospitals with surplus" value={data.hospitals_with_surplus} />
-            <Stat label="Units expiring soon" value={data.units_expiring_soon} />
-            <Stat label="Pending blood requests" value={data.pending_requests} hint={data.last_inventory_update ? `Last update ${new Date(data.last_inventory_update).toLocaleString()}` : "No transactions yet"} />
+            <Stat label="Units expiring soon" value={data.units_expiring_soon} hint="Prioritize FEFO issue/transfer" />
+            <Stat label="Shortage facilities" value={data.hospitals_facing_shortages} hint={`${data.hospitals_with_surplus} with surplus`} />
+            <Stat label="Pending requests" value={data.pending_requests} hint={`${data.emergency_requests} active urgent/critical`} />
+            <Stat label="Active transfers" value={data.active_transfers} hint="Approved or in transit" />
+            <Stat
+              label="Last stock activity"
+              value={data.last_inventory_update ? new Date(data.last_inventory_update).toLocaleDateString() : "—"}
+              hint={data.last_inventory_update ? new Date(data.last_inventory_update).toLocaleTimeString() : "No transactions yet"}
+            />
           </div>
 
           <div className="mt-6 grid gap-4 xl:grid-cols-2">
@@ -105,13 +176,13 @@ export default function OverviewPage() {
               </div>
             </Card>
             <Card>
-              <h2 className="mb-4 font-semibold">Hospital comparison</h2>
+              <h2 className="mb-4 font-semibold">Facility stock comparison</h2>
               <div className="h-64">
                 <ResponsiveContainer>
                   <BarChart data={data.hospital_comparison} layout="vertical">
                     <CartesianGrid strokeDasharray="3 3" stroke="#f1eaea" />
                     <XAxis type="number" />
-                    <YAxis type="category" dataKey="hospital" width={160} />
+                    <YAxis type="category" dataKey="hospital" width={170} />
                     <Tooltip />
                     <Bar dataKey="units" fill="#7a1f2b" />
                   </BarChart>
@@ -163,14 +234,14 @@ export default function OverviewPage() {
           </div>
 
           <Card className="mt-6 overflow-auto">
-            <h2 className="mb-4 font-semibold">Live hospital inventory status</h2>
+            <h2 className="mb-4 font-semibold">Live hospital & blood bank inventory status</h2>
             {data.live_status.length === 0 ? (
               <Empty title="No live batches" body="Receive stock to populate this table." />
             ) : (
               <table>
                 <thead>
                   <tr>
-                    <th>Hospital</th>
+                    <th>Facility</th>
                     <th>Location</th>
                     <th>Group</th>
                     <th>Component</th>

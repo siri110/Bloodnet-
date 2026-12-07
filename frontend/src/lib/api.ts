@@ -45,14 +45,26 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
   return res.json();
 }
 
+export type UserRole =
+  | "central_admin"
+  | "hospital_admin"
+  | "blood_bank_admin"
+  | "donor"
+  | "read_only";
+
 export type User = {
   id: number;
   email: string;
   full_name: string;
-  role: "central_admin" | "hospital_admin" | "read_only";
+  role: UserRole;
   hospital_id: number | null;
   hospital_name: string | null;
+  facility_type?: string | null;
+  donor_id?: number | null;
 };
 
-export const canWrite = (role?: string) => role === "central_admin" || role === "hospital_admin";
+export const canWrite = (role?: string) =>
+  role === "central_admin" || role === "hospital_admin" || role === "blood_bank_admin";
 export const isCentral = (role?: string) => role === "central_admin";
+export const isDonor = (role?: string) => role === "donor";
+export const isBloodBank = (role?: string) => role === "blood_bank_admin";

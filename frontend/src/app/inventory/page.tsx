@@ -3,8 +3,10 @@
 import { FormEvent, useEffect, useState } from "react";
 import AppShell from "@/components/AppShell";
 import { Badge, Button, Card, Empty, Field, SampleBanner, inputClass } from "@/components/ui";
-import { api, canWrite, type User } from "@/lib/api";
+import { api, canWrite, isCentral, type User } from "@/lib/api";
 import { COMPONENTS, GROUPS, componentLabel } from "@/lib/format";
+
+type Facility = { id: number; name: string; facility_type: string };
 
 type Batch = {
   id: number;
@@ -37,6 +39,7 @@ type Tx = {
 
 export default function InventoryPage() {
   const [user, setUser] = useState<User | null>(null);
+  const [facilities, setFacilities] = useState<Facility[]>([]);
   const [batches, setBatches] = useState<Batch[]>([]);
   const [txs, setTxs] = useState<Tx[]>([]);
   const [error, setError] = useState("");
@@ -52,17 +55,22 @@ export default function InventoryPage() {
   const [issue, setIssue] = useState({ blood_group: "O+", component: "prbc", units: "1", hospital_id: "" });
 
   async function load() {
-    const [b, t, me] = await Promise.all([
+    const [b, t, me, facs] = await Promise.all([
       api<Batch[]>("/api/inventory/batches"),
       api<Tx[]>("/api/inventory/transactions"),
       api<User>("/api/auth/me"),
+      api<Facility[]>("/api/hospitals"),
     ]);
     setBatches(b);
     setTxs(t);
     setUser(me);
+    setFacilities(facs);
     if (me.hospital_id) {
       setForm((f) => ({ ...f, hospital_id: String(me.hospital_id) }));
       setIssue((f) => ({ ...f, hospital_id: String(me.hospital_id) }));
+    } else if (facs.length > 0) {
+      setForm((f) => (f.hospital_id ? f : { ...f, hospital_id: String(facs[0].id) }));
+      setIssue((f) => (f.hospital_id ? f : { ...f, hospital_id: String(facs[0].id) }));
     }
   }
 
@@ -131,6 +139,7 @@ export default function InventoryPage() {
   }
 
   const write = canWrite(user?.role);
+  const lockedFacility = Boolean(user?.hospital_id && !isCentral(user?.role));
 
   return (
     <AppShell title="Blood Inventory">
@@ -141,8 +150,14 @@ export default function InventoryPage() {
           <Card>
             <h2 className="mb-3 font-semibold">Receive stock</h2>
             <form className="grid gap-3 sm:grid-cols-2" onSubmit={receive}>
-              <Field label="Hospital ID">
-                <input className={inputClass} value={form.hospital_id} onChange={(e) => setForm({ ...form, hospital_id: e.target.value })} required />
+              <Field label="Facility">
+                <select className={inputClass} value={form.hospital_id} disabled={lockedFacility} onChange={(e) => setForm({ ...form, hospital_id: e.target.value })} required>
+                  {facilities.map((f) => (
+                    <option key={f.id} value={f.id}>
+                      {f.name}
+                    </option>
+                  ))}
+                </select>
               </Field>
               <Field label="Units">
                 <input className={inputClass} type="number" min={1} value={form.units} onChange={(e) => setForm({ ...form, units: e.target.value })} />
@@ -177,8 +192,14 @@ export default function InventoryPage() {
           <Card>
             <h2 className="mb-3 font-semibold">Issue units (FEFO)</h2>
             <form className="grid gap-3 sm:grid-cols-2" onSubmit={doIssue}>
-              <Field label="Hospital ID">
-                <input className={inputClass} value={issue.hospital_id} onChange={(e) => setIssue({ ...issue, hospital_id: e.target.value })} required />
+              <Field label="Facility">
+                <select className={inputClass} value={issue.hospital_id} disabled={lockedFacility} onChange={(e) => setIssue({ ...issue, hospital_id: e.target.value })} required>
+                  {facilities.map((f) => (
+                    <option key={f.id} value={f.id}>
+                      {f.name}
+                    </option>
+                  ))}
+                </select>
               </Field>
               <Field label="Units">
                 <input className={inputClass} type="number" min={1} value={issue.units} onChange={(e) => setIssue({ ...issue, units: e.target.value })} />

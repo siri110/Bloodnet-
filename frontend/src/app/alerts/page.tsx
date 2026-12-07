@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import AppShell from "@/components/AppShell";
-import { Badge, Button, Card, Empty, SampleBanner } from "@/components/ui";
+import { Badge, Button, Card, Empty, SampleBanner, inputClass } from "@/components/ui";
 import { api } from "@/lib/api";
 import { componentLabel } from "@/lib/format";
 
@@ -24,38 +24,51 @@ type Alert = {
 
 export default function AlertsPage() {
   const [rows, setRows] = useState<Alert[]>([]);
+  const [filterClass, setFilterClass] = useState("all");
   const [error, setError] = useState("");
+  const [msg, setMsg] = useState("");
 
   async function load() {
-    setRows(await api<Alert[]>("/api/alerts"));
+    const q = filterClass !== "all" ? `?classification=${filterClass}` : "";
+    setRows(await api<Alert[]>(`/api/alerts${q}`));
   }
 
   useEffect(() => {
     load().catch((e) => setError(e.message));
-  }, []);
+  }, [filterClass]);
 
   return (
-    <AppShell title="Shortage Alerts">
+    <AppShell title="Shortage & Expiry Alerts">
       <SampleBanner />
-      <div className="mb-4">
+      <div className="mb-4 flex flex-wrap items-center gap-3">
         <Button
           onClick={async () => {
             await api("/api/alerts/refresh", { method: "POST" });
             await load();
+            setMsg("Shortage and expiring-stock alerts recalculated and notifications emitted.");
           }}
         >
-          Recalculate alerts
+          Recalculate & Emit Alerts
         </Button>
+        <select className={inputClass + " max-w-52"} value={filterClass} onChange={(e) => setFilterClass(e.target.value)}>
+          <option value="all">All classifications</option>
+          <option value="critical_shortage">Critical shortage</option>
+          <option value="low_stock">Low stock</option>
+          <option value="expiring_soon">Expiring soon</option>
+          <option value="surplus">Surplus</option>
+          <option value="adequate">Adequate</option>
+        </select>
       </div>
-      {error && <p className="text-sm text-red-700">{error}</p>}
+      {msg && <p className="mb-3 text-sm text-emerald-700">{msg}</p>}
+      {error && <p className="mb-3 text-sm text-red-700">{error}</p>}
       <Card className="overflow-auto">
         {rows.length === 0 ? (
-          <Empty title="No alert rows" body="Train forecasts and refresh alerts." />
+          <Empty title="No alert rows" body="Adjust filter or train forecasts and refresh alerts." />
         ) : (
           <table>
             <thead>
               <tr>
-                <th>Hospital</th>
+                <th>Facility</th>
                 <th>Product</th>
                 <th>Usable</th>
                 <th>Forecast</th>

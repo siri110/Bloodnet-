@@ -105,24 +105,30 @@ export default function OptimizationPage() {
                   </td>
                   {isCentral(user?.role) && (
                     <td className="space-x-2 whitespace-nowrap">
-                      <button
-                        className="text-xs text-emerald-700"
-                        onClick={async () => {
-                          await api(`/api/optimization/${r.id}/approve`, { method: "POST" });
-                          setRun(await api("/api/optimization/latest"));
-                        }}
-                      >
-                        Approve
-                      </button>
-                      <button
-                        className="text-xs text-red-700"
-                        onClick={async () => {
-                          await api(`/api/optimization/${r.id}/reject`, { method: "POST" });
-                          setRun(await api("/api/optimization/latest"));
-                        }}
-                      >
-                        Reject
-                      </button>
+                      {r.status === "pending" ? (
+                        <>
+                          <button
+                            className="text-xs text-emerald-700"
+                            onClick={async () => {
+                              await api(`/api/optimization/${r.id}/approve`, { method: "POST" });
+                              setRun(await api("/api/optimization/latest"));
+                            }}
+                          >
+                            Approve
+                          </button>
+                          <button
+                            className="text-xs text-red-700"
+                            onClick={async () => {
+                              await api(`/api/optimization/${r.id}/reject`, { method: "POST" });
+                              setRun(await api("/api/optimization/latest"));
+                            }}
+                          >
+                            Reject
+                          </button>
+                        </>
+                      ) : (
+                        <span className="text-xs text-slate-400">—</span>
+                      )}
                     </td>
                   )}
                 </tr>

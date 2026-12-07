@@ -14,7 +14,7 @@ def test_donor_registration_matching_accept_and_complete():
         reg = client.post(
             "/api/auth/register",
             json={
-                "email": "newdonor@bloodnet.test",
+                "email": "newdonor@bloodnet.demo",
                 "password": "StrongPass#1",
                 "full_name": "Test Donor One",
                 "blood_group": "O-",
@@ -158,7 +158,7 @@ def test_blood_bank_transfers_location_risk_and_eraktkosh_upload():
                 "address": "100 North Ave",
                 "city": "Sample Metro City",
                 "contact_phone": "+91-020-555-0999",
-                "contact_email": "nbb@bloodnet.test",
+                "contact_email": "nbb@bloodnet.demo",
                 "latitude": 18.57,
                 "longitude": 73.81,
                 "min_reserve_units": 6,

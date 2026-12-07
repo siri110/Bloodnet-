@@ -1,0 +1,5 @@
+date,hospital_id,blood_bank_name,blood_group,component,issued_units
+2026-11-01,1,Sample City General Hospital,O+,prbc,5
+2026-11-02,1,Sample City General Hospital,O+,prbc,7
+2026-11-03,6,Sample Metro Central Blood Bank,O-,prbc,3
+2026-11-04,6,Sample Metro Central Blood Bank,A+,prbc,4

@@ -4,7 +4,24 @@ from enum import StrEnum
 class UserRole(StrEnum):
     CENTRAL_ADMIN = "central_admin"
     HOSPITAL_ADMIN = "hospital_admin"
+    BLOOD_BANK_ADMIN = "blood_bank_admin"
+    DONOR = "donor"
     READ_ONLY = "read_only"
+
+
+class FacilityType(StrEnum):
+    HOSPITAL = "hospital"
+    BLOOD_BANK = "blood_bank"
+
+
+class DonorMatchStatus(StrEnum):
+    NOTIFIED = "notified"
+    ACCEPTED = "accepted"
+    DECLINED = "declined"
+    COMPLETED = "completed"
+
+
+DONATION_COOLDOWN_DAYS = 90
 
 
 class BloodGroup(StrEnum):

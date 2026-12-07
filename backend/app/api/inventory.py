@@ -38,7 +38,7 @@ def list_batches(
     query = db.query(InventoryBatch)
     if scoped:
         query = query.filter(InventoryBatch.hospital_id == scoped)
-    elif user.role == UserRole.HOSPITAL_ADMIN:
+    elif user.role in {UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN}:
         query = query.filter(InventoryBatch.hospital_id == user.hospital_id)
     if blood_group:
         query = query.filter(InventoryBatch.blood_group == blood_group)
@@ -79,7 +79,7 @@ def list_transactions(
 async def receive(
     payload: ReceiveStockIn,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN)),
+    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN)),
 ):
     hospital_id = scoped_hospital_id(payload.hospital_id, user)
     if not hospital_id:
@@ -105,7 +105,7 @@ async def receive(
 async def issue(
     payload: IssueStockIn,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN)),
+    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN)),
 ):
     hospital_id = scoped_hospital_id(payload.hospital_id, user)
     if not hospital_id:
@@ -132,7 +132,7 @@ async def issue(
 async def expire(
     payload: ExpireDiscardIn,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN)),
+    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN)),
 ):
     hospital_id = scoped_hospital_id(payload.hospital_id, user)
     if not hospital_id:
@@ -155,7 +155,7 @@ async def expire(
 async def discard(
     payload: ExpireDiscardIn,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN)),
+    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN)),
 ):
     hospital_id = scoped_hospital_id(payload.hospital_id, user)
     if not hospital_id:

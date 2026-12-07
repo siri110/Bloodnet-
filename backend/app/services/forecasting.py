@@ -81,6 +81,8 @@ def train_and_store(db: Session, horizon: int = 14) -> ModelTrainingRun:
     forecasts, comparison = build_all_forecasts(df, horizon)
     if not forecasts:
         raise ValueError("Not enough chronological history (need at least 14 days per series).")
+    has_real = db.query(HistoricalDemand).filter(HistoricalDemand.source != "sample_csv").first() is not None
+    is_sample_flag = not has_real
     db.query(ForecastResult).filter(ForecastResult.horizon_days == horizon).delete()
     maes, rmses, mapes = [], [], []
     for item in forecasts:
@@ -98,7 +100,7 @@ def train_and_store(db: Session, horizon: int = 14) -> ModelTrainingRun:
                     mae=item.mae,
                     rmse=item.rmse,
                     mape=item.mape,
-                    is_sample=True,
+                    is_sample=is_sample_flag,
                 )
             )
         maes.append(item.mae)

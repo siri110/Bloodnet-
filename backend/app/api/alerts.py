@@ -4,8 +4,8 @@ from sqlalchemy.orm import Session
 from app.core.deps import get_current_user, scoped_hospital_id
 from app.database.session import get_db
 from app.models import Hospital, ShortageAlert, User
-from app.schemas import AlertOut
-from app.services.alerts import refresh_alerts
+from app.schemas import AlertOut, LocationRiskOut
+from app.services.alerts import emit_alert_notifications, location_risk_summary, refresh_alerts
 
 router = APIRouter(prefix="/api/alerts", tags=["alerts"])
 
@@ -53,6 +53,15 @@ def refresh(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
-    refresh_alerts(db, period)
+    alerts = refresh_alerts(db, period)
+    emit_alert_notifications(db, alerts)
     db.commit()
     return list_alerts(db=db, user=user)
+
+
+@router.get("/location-risk", response_model=list[LocationRiskOut])
+def location_risk(
+    db: Session = Depends(get_db),
+    _: User = Depends(get_current_user),
+):
+    return [LocationRiskOut(**row) for row in location_risk_summary(db)]

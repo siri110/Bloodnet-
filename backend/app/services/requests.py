@@ -7,46 +7,69 @@ from app.core.constants import (
     SHELF_LIFE_DAYS,
     BloodComponent,
     BloodGroup,
+    FacilityType,
     RequestStatus,
     TransactionType,
     UserRole,
     compatible_recipient_groups,
 )
 from app.models import BloodRequest, BloodTransfer, Hospital, InventoryBatch, User
+from app.services.geo import haversine_km
 from app.services.inventory import (
     available_units,
     consume_reservations,
+    is_expiring_soon,
     log_tx,
     notify,
     receive_stock,
     release_reservations,
     reserve_compatible_stock,
+    usable_units,
 )
 
 
+def _facility_expiring_units(db: Session, hospital_id: int, blood_group: str, component: str) -> int:
+    batches = (
+        db.query(InventoryBatch)
+        .filter(
+            InventoryBatch.hospital_id == hospital_id,
+            InventoryBatch.blood_group == blood_group,
+            InventoryBatch.component == component,
+            InventoryBatch.status == "available",
+        )
+        .all()
+    )
+    return sum(usable_units(b) for b in batches if is_expiring_soon(b))
+
+
 def suggest_source(db: Session, dest_hospital_id: int, blood_group: str, component: str, units: int) -> int | None:
+    dest = db.get(Hospital, dest_hospital_id)
     hospitals = db.query(Hospital).filter(Hospital.is_active.is_(True), Hospital.id != dest_hospital_id).all()
-    exact_best_id = None
-    exact_best_qty = 0
-    compat_best_id = None
-    compat_best_qty = 0
+    best_id: int | None = None
+    best_score = (-1, -1, -1, -1.0)
     for hospital in hospitals:
-        qty_exact = available_units(db, hospital.id, blood_group, component)
-        transferable_exact = max(qty_exact - hospital.min_reserve_units, 0)
-        if transferable_exact > exact_best_qty:
-            exact_best_qty = transferable_exact
-            exact_best_id = hospital.id
+        dist = haversine_km(
+            hospital.latitude,
+            hospital.longitude,
+            dest.latitude if dest else None,
+            dest.longitude if dest else None,
+        )
+        is_bank = 1 if hospital.facility_type == FacilityType.BLOOD_BANK else 0
         for donor_group, recipients in _candidate_groups(blood_group, component):
-            if donor_group == blood_group or blood_group not in recipients:
+            if blood_group not in recipients:
                 continue
             qty = available_units(db, hospital.id, donor_group, component)
             transferable = max(qty - hospital.min_reserve_units, 0)
-            if transferable > compat_best_qty:
-                compat_best_qty = transferable
-                compat_best_id = hospital.id
-    if exact_best_qty >= min(units, 1):
-        return exact_best_id
-    return compat_best_id or exact_best_id
+            if transferable <= 0:
+                continue
+            exact = 1 if donor_group == blood_group else 0
+            enough = 1 if transferable >= units else 0
+            expiring = 1 if _facility_expiring_units(db, hospital.id, donor_group, component) > 0 else 0
+            score = (enough, exact, expiring + is_bank, transferable - 0.1 * dist)
+            if score > best_score:
+                best_score = score
+                best_id = hospital.id
+    return best_id
 
 
 def _candidate_groups(needed_group: str, component: str):
@@ -55,6 +78,8 @@ def _candidate_groups(needed_group: str, component: str):
 
 
 def create_request(db: Session, user: User, hospital_id: int, payload) -> BloodRequest:
+    from app.services.donors import match_donors_for_request
+
     suggested = suggest_source(db, hospital_id, payload.blood_group, payload.component, payload.units_requested)
     req = BloodRequest(
         requesting_hospital_id=hospital_id,
@@ -69,6 +94,8 @@ def create_request(db: Session, user: User, hospital_id: int, payload) -> BloodR
     )
     db.add(req)
     db.flush()
+    req_hospital = db.get(Hospital, hospital_id)
+    req_name = req_hospital.name if req_hospital else f"Hospital #{hospital_id}"
     notify(
         db,
         "Blood request submitted",
@@ -76,12 +103,22 @@ def create_request(db: Session, user: User, hospital_id: int, payload) -> BloodR
         hospital_id=hospital_id,
     )
     if suggested:
+        src_hospital = db.get(Hospital, suggested)
+        src_name = src_hospital.name if src_hospital else f"Facility #{suggested}"
         notify(
             db,
             "Incoming blood request",
-            f"Hospital #{hospital_id} requested {payload.units_requested} units of {payload.blood_group} {payload.component} ({payload.urgency}).",
+            f"{req_name} requested {payload.units_requested} units of {payload.blood_group} {payload.component} ({payload.urgency}).",
             hospital_id=suggested,
         )
+        notify(
+            db,
+            "Source match identified",
+            f"Your {payload.blood_group} requirement (#{req.id}) has been matched with {src_name}.",
+            hospital_id=hospital_id,
+        )
+    else:
+        match_donors_for_request(db, req)
     return req
 
 
@@ -94,7 +131,7 @@ def approve_request(db: Session, request_id: int, user: User, source_hospital_id
     source_id = source_hospital_id or req.suggested_source_hospital_id
     if not source_id:
         raise HTTPException(status_code=400, detail="No source hospital available")
-    if user.role == UserRole.HOSPITAL_ADMIN and user.hospital_id not in {source_id, req.requesting_hospital_id}:
+    if user.role in {UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN} and user.hospital_id not in {source_id, req.requesting_hospital_id}:
         raise HTTPException(status_code=403, detail="Not allowed to approve this request")
     reserved_group, codes = reserve_compatible_stock(
         db,
@@ -141,7 +178,7 @@ def reject_request(db: Session, request_id: int, user: User, notes: str | None) 
         raise HTTPException(status_code=404, detail="Request not found")
     if req.status in {RequestStatus.IN_TRANSIT, RequestStatus.COMPLETED, RequestStatus.REJECTED}:
         raise HTTPException(status_code=400, detail=f"Cannot reject a {req.status} request")
-    if user.role == UserRole.HOSPITAL_ADMIN and user.hospital_id not in {
+    if user.role in {UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN} and user.hospital_id not in {
         req.requesting_hospital_id,
         req.assigned_source_hospital_id,
         req.suggested_source_hospital_id,
@@ -164,7 +201,7 @@ def dispatch_request(db: Session, request_id: int, user: User) -> BloodRequest:
     req = db.get(BloodRequest, request_id)
     if not req or req.status != RequestStatus.APPROVED:
         raise HTTPException(status_code=400, detail="Request must be approved before dispatch")
-    if user.role == UserRole.HOSPITAL_ADMIN and user.hospital_id not in {
+    if user.role in {UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN} and user.hospital_id not in {
         req.assigned_source_hospital_id,
         req.requesting_hospital_id,
     }:
@@ -195,7 +232,7 @@ def receive_request(db: Session, request_id: int, user: User) -> BloodRequest:
     req = db.get(BloodRequest, request_id)
     if not req or req.status != RequestStatus.IN_TRANSIT:
         raise HTTPException(status_code=400, detail="Only in-transit transfers can be received")
-    if user.role == UserRole.HOSPITAL_ADMIN and user.hospital_id != req.requesting_hospital_id:
+    if user.role in {UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN} and user.hospital_id != req.requesting_hospital_id:
         raise HTTPException(status_code=403, detail="Only the destination hospital can confirm receipt")
 
     transfer = db.query(BloodTransfer).filter(BloodTransfer.request_id == req.id).order_by(BloodTransfer.id.desc()).first()

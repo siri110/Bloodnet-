@@ -40,7 +40,7 @@ def list_requests(
 ):
     scoped = scoped_hospital_id(hospital_id, user)
     query = db.query(BloodRequest)
-    if user.role == UserRole.HOSPITAL_ADMIN:
+    if user.role in {UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN}:
         query = query.filter(
             (BloodRequest.requesting_hospital_id == user.hospital_id)
             | (BloodRequest.assigned_source_hospital_id == user.hospital_id)
@@ -56,7 +56,7 @@ def list_requests(
 async def create_request(
     payload: RequestIn,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN)),
+    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN)),
 ):
     hospital_id = scoped_hospital_id(payload.hospital_id, user)
     if not hospital_id:
@@ -73,7 +73,7 @@ async def approve(
     request_id: int,
     payload: RequestActionIn,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN)),
+    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN)),
 ):
     req = request_service.approve_request(db, request_id, user, payload.source_hospital_id)
     db.commit()
@@ -87,7 +87,7 @@ async def reject(
     request_id: int,
     payload: RequestActionIn,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN)),
+    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN)),
 ):
     req = request_service.reject_request(db, request_id, user, payload.notes)
     db.commit()
@@ -100,7 +100,7 @@ async def reject(
 async def dispatch(
     request_id: int,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN)),
+    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN)),
 ):
     req = request_service.dispatch_request(db, request_id, user)
     db.commit()
@@ -113,7 +113,7 @@ async def dispatch(
 async def receive(
     request_id: int,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN)),
+    user: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN)),
 ):
     req = request_service.receive_request(db, request_id, user)
     db.commit()

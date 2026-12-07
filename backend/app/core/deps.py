@@ -42,8 +42,8 @@ def require_roles(*roles: UserRole):
 def scoped_hospital_id(requested: int | None, user: User) -> int | None:
     if user.role == UserRole.CENTRAL_ADMIN:
         return requested
-    if user.role == UserRole.HOSPITAL_ADMIN:
+    if user.role in {UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN}:
         if requested and requested != user.hospital_id:
-            raise HTTPException(status_code=403, detail="Hospital administrators can only access their own hospital")
+            raise HTTPException(status_code=403, detail="Facility administrators can only access their own facility")
         return user.hospital_id
     return requested

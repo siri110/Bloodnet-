@@ -59,6 +59,20 @@ def load_demand_frame(content: bytes, filename: str) -> pd.DataFrame:
     else:
         raise ValueError("Upload a CSV or Excel file")
     df.columns = [c.strip().lower().replace(" ", "_") for c in df.columns]
+    column_aliases = {
+        "record_date": "date",
+        "issue_date": "date",
+        "blood_type": "blood_group",
+        "product": "component",
+        "component_name": "component",
+        "units": "demand_units",
+        "issued_units": "demand_units",
+        "quantity": "demand_units",
+        "blood_bank_name": "hospital_name",
+        "facility_name": "hospital_name",
+        "centre_name": "hospital_name",
+    }
+    df = df.rename(columns={k: v for k, v in column_aliases.items() if k in df.columns and v not in df.columns})
     missing = REQUIRED_COLUMNS - set(df.columns)
     if missing:
         raise ValueError(f"Missing required columns: {sorted(missing)}")

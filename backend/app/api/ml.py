@@ -14,7 +14,7 @@ router = APIRouter(prefix="/api/ml", tags=["ml"])
 def upload(
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
-    _: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN)),
+    _: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN)),
 ):
     content = file.file.read()
     try:
@@ -30,7 +30,7 @@ def upload(
 def train(
     horizon: int = Query(14, ge=7, le=30),
     db: Session = Depends(get_db),
-    _: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN)),
+    _: User = Depends(require_roles(UserRole.CENTRAL_ADMIN, UserRole.HOSPITAL_ADMIN, UserRole.BLOOD_BANK_ADMIN)),
 ):
     try:
         run = train_and_store(db, horizon=horizon)

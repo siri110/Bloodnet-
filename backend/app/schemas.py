@@ -1,9 +1,9 @@
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
-from app.core.constants import BloodComponent, BloodGroup, UserRole
+from app.core.constants import BloodComponent, BloodGroup, FacilityType, UserRole
 
 
 class TokenResponse(BaseModel):
@@ -23,10 +23,25 @@ class UserOut(BaseModel):
     role: UserRole
     hospital_id: int | None
     hospital_name: str | None = None
+    facility_type: str | None = None
+    donor_id: int | None = None
     is_active: bool
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
+
+
+class HospitalCreateIn(BaseModel):
+    code: str = Field(min_length=2, max_length=32)
+    name: str = Field(min_length=2, max_length=255)
+    address: str = Field(min_length=2, max_length=500)
+    city: str = Field(min_length=2, max_length=120)
+    contact_phone: str = Field(min_length=3, max_length=40)
+    contact_email: EmailStr
+    latitude: float | None = None
+    longitude: float | None = None
+    min_reserve_units: int = Field(default=8, ge=0)
+    priority: int = Field(default=2, ge=1, le=5)
+    facility_type: FacilityType = FacilityType.HOSPITAL
 
 
 class HospitalOut(BaseModel):
@@ -41,11 +56,11 @@ class HospitalOut(BaseModel):
     longitude: float | None
     min_reserve_units: int
     priority: int
+    facility_type: str = "hospital"
     is_sample: bool
     is_active: bool
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class HospitalSummary(HospitalOut):
@@ -209,11 +224,16 @@ class AlertOut(BaseModel):
 class DashboardOverview(BaseModel):
     is_sample: bool = True
     total_hospitals: int
+    total_blood_banks: int = 0
+    total_donors: int = 0
+    active_donors: int = 0
     total_available_units: int
     hospitals_facing_shortages: int
     hospitals_with_surplus: int
     units_expiring_soon: int
     pending_requests: int
+    emergency_requests: int = 0
+    active_transfers: int = 0
     last_inventory_update: datetime | None
     group_distribution: list[dict]
     component_distribution: list[dict]
@@ -230,3 +250,114 @@ class NotificationOut(BaseModel):
     message: str
     is_read: bool
     created_at: datetime
+
+
+class DonorRegisterIn(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=6, max_length=128)
+    full_name: str = Field(min_length=2, max_length=255)
+    blood_group: BloodGroup
+    city: str = Field(min_length=2, max_length=120)
+    address: str = ""
+    phone: str = ""
+    latitude: float | None = None
+    longitude: float | None = None
+    is_available: bool = True
+
+
+class DonorUpdateIn(BaseModel):
+    blood_group: BloodGroup | None = None
+    city: str | None = None
+    address: str | None = None
+    phone: str | None = None
+    latitude: float | None = None
+    longitude: float | None = None
+    is_available: bool | None = None
+
+
+class DonorOut(BaseModel):
+    id: int
+    user_id: int
+    full_name: str
+    email: str
+    blood_group: str
+    city: str
+    address: str
+    phone: str
+    latitude: float | None
+    longitude: float | None
+    is_available: bool
+    is_eligible: bool
+    days_until_eligible: int
+    last_donation_date: date | None
+    total_donations: int
+    is_sample: bool
+
+
+class DonationRecordOut(BaseModel):
+    id: int
+    donor_id: int
+    hospital_id: int
+    hospital_name: str | None = None
+    request_id: int | None
+    blood_group: str
+    component: str
+    units: int
+    donation_date: date
+    notes: str | None
+
+
+class DonorMatchOut(BaseModel):
+    id: int
+    request_id: int
+    donor_id: int
+    donor_name: str
+    donor_blood_group: str
+    donor_city: str
+    donor_phone: str
+    hospital_id: int
+    hospital_name: str
+    hospital_city: str
+    blood_group: str
+    component: str
+    urgency: str
+    units_requested: int
+    distance_km: float
+    match_score: float
+    status: str
+    responded_at: datetime | None
+    created_at: datetime
+
+
+class DonorRespondIn(BaseModel):
+    decision: Literal["accepted", "declined"]
+
+
+class TransferOut(BaseModel):
+    id: int
+    request_id: int | None
+    optimization_result_id: int | None
+    source_hospital_id: int
+    source_hospital_name: str
+    destination_hospital_id: int
+    destination_hospital_name: str
+    blood_group: str
+    component: str
+    units: int
+    batch_codes: str | None
+    status: str
+    created_at: datetime
+    dispatched_at: datetime | None
+    received_at: datetime | None
+
+
+class LocationRiskOut(BaseModel):
+    city: str
+    facilities: int
+    usable_units: int
+    forecasted_demand: float
+    shortage_units: float
+    surplus_units: float
+    expiring_soon_units: int
+    top_demand_group: str | None
+    risk_level: str

@@ -4,10 +4,20 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from app.core.constants import COMPONENT_LABELS, TransactionType
+from app.core.constants import COMPONENT_LABELS, FacilityType, RequestStatus, TransactionType
 from app.core.deps import get_current_user
 from app.database.session import get_db
-from app.models import BloodRequest, ForecastResult, HistoricalDemand, Hospital, InventoryTransaction, ShortageAlert, User
+from app.models import (
+    BloodRequest,
+    BloodTransfer,
+    Donor,
+    ForecastResult,
+    HistoricalDemand,
+    Hospital,
+    InventoryTransaction,
+    ShortageAlert,
+    User,
+)
 from app.schemas import DashboardOverview
 from app.services.alerts import refresh_alerts
 from app.services.inventory import current_usable_map, expire_overdue_batches, is_expiring_soon, last_update
@@ -23,12 +33,29 @@ def overview(db: Session = Depends(get_db), _: User = Depends(get_current_user))
     alerts = refresh_alerts(db)
     db.commit()
     hospitals = db.query(Hospital).filter(Hospital.is_active.is_(True)).all()
+    hospital_count = sum(1 for h in hospitals if h.facility_type == FacilityType.HOSPITAL)
+    blood_bank_count = sum(1 for h in hospitals if h.facility_type == FacilityType.BLOOD_BANK)
+    total_donors = db.query(Donor).count()
+    active_donors = db.query(Donor).filter(Donor.is_available.is_(True)).count()
     usable = current_usable_map(db)
     total_units = sum(usable.values())
     shortage_hospitals = {a.hospital_id for a in alerts if a.potential_shortage > 0}
     surplus_hospitals = {a.hospital_id for a in alerts if a.surplus_units > 0 and a.potential_shortage <= 0}
     expiring = sum(usable_units(b) for b in db.query(InventoryBatch).all() if is_expiring_soon(b))
     pending = db.query(BloodRequest).filter(BloodRequest.status == "pending").count()
+    emergency = (
+        db.query(BloodRequest)
+        .filter(
+            BloodRequest.urgency.in_(["urgent", "critical"]),
+            BloodRequest.status.in_([RequestStatus.PENDING, RequestStatus.APPROVED, RequestStatus.IN_TRANSIT]),
+        )
+        .count()
+    )
+    active_transfers = (
+        db.query(BloodTransfer)
+        .filter(BloodTransfer.status.in_([RequestStatus.APPROVED, RequestStatus.IN_TRANSIT]))
+        .count()
+    )
 
     group_totals = {}
     component_totals = {}
@@ -118,12 +145,17 @@ def overview(db: Session = Depends(get_db), _: User = Depends(get_current_user))
 
     return DashboardOverview(
         is_sample=True,
-        total_hospitals=len(hospitals),
+        total_hospitals=hospital_count,
+        total_blood_banks=blood_bank_count,
+        total_donors=total_donors,
+        active_donors=active_donors,
         total_available_units=total_units,
         hospitals_facing_shortages=len(shortage_hospitals),
         hospitals_with_surplus=len(surplus_hospitals),
         units_expiring_soon=expiring,
         pending_requests=pending,
+        emergency_requests=emergency,
+        active_transfers=active_transfers,
         last_inventory_update=last_update(db),
         group_distribution=[{"name": k, "units": v} for k, v in sorted(group_totals.items())],
         component_distribution=[

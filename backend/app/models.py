@@ -31,6 +31,7 @@ class Hospital(Base):
     longitude: Mapped[float | None] = mapped_column(Float, nullable=True)
     min_reserve_units: Mapped[int] = mapped_column(Integer, default=8)
     priority: Mapped[int] = mapped_column(Integer, default=1)
+    facility_type: Mapped[str] = mapped_column(String(32), default="hospital", index=True)
     is_sample: Mapped[bool] = mapped_column(Boolean, default=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
@@ -236,4 +237,55 @@ class ModelTrainingRun(Base):
     mape: Mapped[float | None] = mapped_column(Float, nullable=True)
     comparison_json: Mapped[str | None] = mapped_column(Text, nullable=True)
     rows_used: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+
+class Donor(Base):
+    __tablename__ = "donors"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), unique=True, index=True)
+    blood_group: Mapped[str] = mapped_column(String(8), index=True)
+    city: Mapped[str] = mapped_column(String(120), index=True)
+    address: Mapped[str] = mapped_column(String(500), default="")
+    phone: Mapped[str] = mapped_column(String(40), default="")
+    latitude: Mapped[float | None] = mapped_column(Float, nullable=True)
+    longitude: Mapped[float | None] = mapped_column(Float, nullable=True)
+    is_available: Mapped[bool] = mapped_column(Boolean, default=True, index=True)
+    last_donation_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    total_donations: Mapped[int] = mapped_column(Integer, default=0)
+    is_sample: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+    user: Mapped[User] = relationship()
+
+
+class DonationRecord(Base):
+    __tablename__ = "donation_records"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    donor_id: Mapped[int] = mapped_column(ForeignKey("donors.id"), index=True)
+    hospital_id: Mapped[int] = mapped_column(ForeignKey("hospitals.id"), index=True)
+    request_id: Mapped[int | None] = mapped_column(ForeignKey("blood_requests.id"), nullable=True)
+    blood_group: Mapped[str] = mapped_column(String(8))
+    component: Mapped[str] = mapped_column(String(32), default="whole_blood")
+    units: Mapped[int] = mapped_column(Integer, default=1)
+    donation_date: Mapped[date] = mapped_column(Date)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+
+class DonorMatch(Base):
+    __tablename__ = "donor_matches"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    request_id: Mapped[int] = mapped_column(ForeignKey("blood_requests.id"), index=True)
+    donor_id: Mapped[int] = mapped_column(ForeignKey("donors.id"), index=True)
+    hospital_id: Mapped[int] = mapped_column(ForeignKey("hospitals.id"), index=True)
+    blood_group: Mapped[str] = mapped_column(String(8))
+    component: Mapped[str] = mapped_column(String(32))
+    distance_km: Mapped[float] = mapped_column(Float, default=0.0)
+    match_score: Mapped[float] = mapped_column(Float, default=0.0)
+    status: Mapped[str] = mapped_column(String(32), default="notified", index=True)
+    responded_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())

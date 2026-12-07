@@ -4,7 +4,7 @@ from pathlib import Path
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import alerts, auth, dashboard, hospitals, inventory, ml, notifications, optimization, reports, requests
+from app.api import alerts, auth, dashboard, donors, hospitals, inventory, ml, notifications, optimization, reports, requests, transfers
 from app.core.config import get_settings
 from app.core.ws import manager
 from app.database.session import Base, engine
@@ -45,6 +45,8 @@ app.include_router(optimization.router)
 app.include_router(requests.router)
 app.include_router(reports.router)
 app.include_router(notifications.router)
+app.include_router(donors.router)
+app.include_router(transfers.router)
 
 
 @app.get("/api/health")

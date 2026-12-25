@@ -62,6 +62,7 @@ def load_demand_frame(content: bytes, filename: str) -> pd.DataFrame:
     column_aliases = {
         "record_date": "date",
         "issue_date": "date",
+        "used_date": "date",
         "blood_type": "blood_group",
         "product": "component",
         "component_name": "component",

@@ -135,9 +135,6 @@ export default function AppShell({ children, title }: { children: React.ReactNod
           );
         })}
       </nav>
-      <p className="px-5 py-4 text-[11px] leading-relaxed text-slate-400">
-        All hospitals, blood banks, donors and forecasts in this build include labelled sample data for operations-management demonstration.
-      </p>
     </>
   );
 

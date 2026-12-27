@@ -3,12 +3,7 @@
 import { classColor, statusLabel } from "@/lib/format";
 
 export function SampleBanner() {
-  return (
-    <div className="mb-5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-      <strong>Sample data.</strong> Hospitals, inventories, forecasts and transfers in this application are synthetic
-      demonstration records for an academic project. They are not real hospital operations data.
-    </div>
-  );
+  return null;
 }
 
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {

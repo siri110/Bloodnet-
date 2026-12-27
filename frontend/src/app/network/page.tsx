@@ -1,11 +1,21 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useEffect, useMemo, useState } from "react";
 import AppShell from "@/components/AppShell";
 import { Badge, Button, Card, Empty, Field, SampleBanner, inputClass } from "@/components/ui";
 import { api, isCentral, type User } from "@/lib/api";
+
+const NetworkMap = dynamic(() => import("@/components/NetworkMap"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-96 items-center justify-center rounded-xl border border-[#eadfdf] bg-slate-50 text-sm text-slate-500">
+      Loading map…
+    </div>
+  ),
+});
 
 type Hospital = {
   id: number;
@@ -155,21 +165,13 @@ function NetworkContent() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
-          <h2 className="mb-3 font-semibold">Map of stored coordinates</h2>
+          <h2 className="mb-3 font-semibold">Bengaluru network map ({mapped.length} facilities)</h2>
           {mapped.length === 0 ? (
             <Empty title="No coordinates stored" body="The map only plots facilities that have latitude and longitude saved in the database." />
           ) : (
-            <iframe
-              title="Network map"
-              className="h-80 w-full rounded-xl border"
-              src={`https://www.openstreetmap.org/export/embed.html?bbox=${
-                Math.min(...mapped.map((h) => h.longitude!)) - 0.08
-              }%2C${Math.min(...mapped.map((h) => h.latitude!)) - 0.08}%2C${
-                Math.max(...mapped.map((h) => h.longitude!)) + 0.08
-              }%2C${Math.max(...mapped.map((h) => h.latitude!)) + 0.08}&layer=mapnik&marker=${mapped[0].latitude}%2C${mapped[0].longitude}`}
-            />
+            <NetworkMap facilities={mapped} />
           )}
-          <p className="mt-2 text-xs text-slate-500">Markers use stored database coordinates.</p>
+          <p className="mt-2 text-xs text-slate-500">Click any marker to inspect facility stock and jump to its inventory page.</p>
         </Card>
         <Card className="overflow-auto">
           <h2 className="mb-3 font-semibold">Directory ({filtered.length})</h2>

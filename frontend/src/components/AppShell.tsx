@@ -19,7 +19,6 @@ import {
   Menu,
   Search,
   Settings,
-  Shuffle,
   X,
 } from "lucide-react";
 import { API_URL, api, clearToken, getToken, isDonor, type User } from "@/lib/api";
@@ -32,7 +31,6 @@ const ALL_NAV = [
   { href: "/transfers", label: "Transfers", icon: ArrowLeftRight, roles: ["central_admin", "hospital_admin", "blood_bank_admin", "read_only"] },
   { href: "/forecasting", label: "Demand Forecasting", icon: LineChart, roles: ["central_admin", "hospital_admin", "blood_bank_admin", "read_only"] },
   { href: "/alerts", label: "Shortage Alerts", icon: AlertTriangle, roles: ["central_admin", "hospital_admin", "blood_bank_admin", "read_only"] },
-  { href: "/optimization", label: "Optimization", icon: Shuffle, roles: ["central_admin", "hospital_admin", "blood_bank_admin", "read_only"] },
   { href: "/network", label: "Network & Banks", icon: Building2, roles: ["central_admin", "hospital_admin", "blood_bank_admin", "donor", "read_only"] },
   { href: "/reports", label: "Reports & Analytics", icon: BarChart3, roles: ["central_admin", "hospital_admin", "blood_bank_admin", "read_only"] },
   { href: "/settings", label: "Settings", icon: Settings, roles: ["central_admin", "hospital_admin", "blood_bank_admin", "donor", "read_only"] },

@@ -64,7 +64,7 @@ export default function TransfersPage() {
       {error && <p className="mb-3 text-sm text-red-700">{error}</p>}
       <Card className="overflow-auto">
         {rows.length === 0 ? (
-          <Empty title="No transfers found" body="Approved blood requests and optimization transfers appear here." />
+          <Empty title="No transfers found" body="Approved blood requests and transfers appear here." />
         ) : (
           <table>
             <thead>

@@ -118,11 +118,8 @@ export default function OverviewPage() {
             )}
             {user?.role === "central_admin" && (
               <>
-                <Link href="/optimization">
-                  <Button>Run Redistribution Optimizer</Button>
-                </Link>
                 <Link href="/alerts">
-                  <Button variant="ghost">Shortage & Expiry Alerts</Button>
+                  <Button>Shortage & Expiry Alerts</Button>
                 </Link>
                 <Link href="/donor">
                   <Button variant="ghost">Donor Directory ({data.active_donors} active)</Button>

@@ -15,7 +15,6 @@ const REPORTS = [
   ["shortage-incidents", "Shortage incidents"],
   ["expired-discarded", "Expired and discarded units"],
   ["transfer-history", "Transfer history"],
-  ["optimization-results", "Optimization results"],
 ];
 
 export default function ReportsPage() {

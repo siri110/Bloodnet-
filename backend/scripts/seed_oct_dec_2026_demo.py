@@ -164,21 +164,8 @@ def main() -> int:
                 remaining -= units
         db.add_all(issue_rows)
 
-        # Wastage: realistic 6-month trend (Jul–Dec 2026) showing noticeable
-        # wastage so the dashboard highlights wastage reduction opportunities.
+        # Wastage: Oct–Dec 2026 trend showing noticeable wastage and early reduction.
         wastage_entries = [
-            # Jul 2026 (19 units)
-            (2026, 7, 6, "BLR-VIC", TransactionType.EXPIRE.value, "O+", "platelets", 7),
-            (2026, 7, 17, "BLR-KIO", TransactionType.EXPIRE.value, "B+", "platelets", 6),
-            (2026, 7, 25, "BLR-RBC", TransactionType.DISCARD.value, "A+", "prbc", 6),
-            # Aug 2026 (24 units)
-            (2026, 8, 5, "BLR-VIC", TransactionType.EXPIRE.value, "O+", "platelets", 9),
-            (2026, 8, 16, "BLR-MSR", TransactionType.DISCARD.value, "AB+", "whole_blood", 7),
-            (2026, 8, 24, "BLR-JIC", TransactionType.EXPIRE.value, "B+", "platelets", 8),
-            # Sep 2026 (29 units)
-            (2026, 9, 4, "BLR-KIO", TransactionType.EXPIRE.value, "O+", "platelets", 11),
-            (2026, 9, 14, "BLR-ABR", TransactionType.EXPIRE.value, "A+", "platelets", 9),
-            (2026, 9, 26, "BLR-IRC", TransactionType.DISCARD.value, "B+", "prbc", 9),
             # Oct 2026 (32 units)
             (2026, 10, 7, "BLR-VIC", TransactionType.EXPIRE.value, "O+", "platelets", 12),
             (2026, 10, 18, "BLR-KIO", TransactionType.EXPIRE.value, "B+", "platelets", 11),

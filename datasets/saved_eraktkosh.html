@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<!-- saved from url=(0071)https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/stockAvailability.cnt -->
+<html class=" "><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta http-equiv="Content-Security-Policy" content="default-src *; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval'">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta http-equiv="Cache-Control" content="no-store">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Stock Availability</title>
+  <meta name="description" content="Check the availability of bloodstock in hospitals nearby or get the list based on your search.">
+  
+
+<!-- <script src="../hisglobal/bbpublic/assets/js/jquery-1.11.1.min.js"></script>
+ -->
+<link rel="stylesheet" media="all" href="./saved_eraktkosh_files/jquery.dataTables.min.css">
+ <link rel="stylesheet" media="all" href="./saved_eraktkosh_files/fixedHeader.dataTables.min.css">
+ <link rel="stylesheet" media="all" href="./saved_eraktkosh_files/responsive.dataTables.min.css">
+ <link rel="stylesheet" href="./saved_eraktkosh_files/easy-autocomplete.min.css">
+<link rel="stylesheet" href="./saved_eraktkosh_files/bbpublic.css">
+
+<script async="" src="./saved_eraktkosh_files/analytics.js.download"></script><script language="JavaScript" type="text/javascript" src="./saved_eraktkosh_files/jquery.min.js.download"></script>
+<script type="text/javascript" src="./saved_eraktkosh_files/bootstrap.min.js.download"></script>
+<link href="./saved_eraktkosh_files/bootstrap.min.css" rel="stylesheet">
+<script type="text/javascript" src="./saved_eraktkosh_files/security.js.download"></script>      
+
+
+ <!-- Do not modify this include list -->
+<link href="./saved_eraktkosh_files/bootstrap.css" rel="stylesheet">
+
+<!-- <link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" integrity="sha384-1q8mTJOASx8j1Au+a5WDVnPi2lkFfwwEAa8hDDdjZlpLegxhjVME1fgjWPGmkzs7" crossorigin="anonymous"> -->
+
+<!--       <link href="../hisglobal/bbpublic/assets/elements/css/revolution-slider.css" rel="stylesheet"> -->
+<link href="./saved_eraktkosh_files/font-awesome.min.css" rel="stylesheet">
+<!--        <link href="../hisglobal/bbpublic/assets/elements/css/animate.min.css" rel="stylesheet"> -->
+<!--            <link href="../hisglobal/bbpublic/assets/elements/css/jquery.fancybox.min.css" rel="stylesheet"> -->
+<!--       <link href="../hisglobal/bbpublic/assets/elements/css/style.min.css" rel="stylesheet">     -->
+<!--       <link href="../hisglobal/bbpublic/assets/elements/css/style.css" rel="stylesheet"> -->
+<link href="./saved_eraktkosh_files/combined.css" rel="stylesheet">
+<link href="./saved_eraktkosh_files/combined-cleaned.css" rel="stylesheet">
+ <link href="./saved_eraktkosh_files/hover.min.css" rel="stylesheet"> 
+      <!-- Responsive -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+      
+<!--       <link href="../hisglobal/bbpublic/assets/elements/css/responsive.css" rel="stylesheet"> -->
+     
+<!--       <link href="../hisglobal/bbpublic/assets/elements/css/homepage.css" rel="stylesheet" type="text/css" /> -->
+<link href="./saved_eraktkosh_files/bbpublic.css" rel="stylesheet" type="text/css">
+<!--[if lt IE 9]><script src="../../hisglobal/bbpublic/assets/js/html5shiv.min.js"></script><![endif]-->
+      <!--[if lt IE 9]><script src="../../hisglobal/bbpublic/assets/js/respond.min.js"></script><![endif]-->
+      
+       <style>
+    
+   
+.darkbg1{
+background-color:  #c0c0c0;
+border-bottom-color: #be232b;
+
+color: #81181d;
+}
+.darkbg2{
+background-color:;
+border-top-color: #be232b;
+color: yellow;
+}
+ .darkbg3{
+background-color: #666666;
+border-top-color: #be232b;
+color: yellow;
+}
+.darkbg4 {
+background-color: ;
+border-top-color: #be232b;
+color: #ff0000;
+
+}
+</style>
+
+ <style>
+ p{
+  margin:0px;
+  line-height: 1.5em;
+}
+ .panel > .panel-heading {
+    background-image: none;
+    background-color: #bf2229;
+    color: white;
+
+}
+.flyout{
+position:absolute;
+width:450px;
+height:250px;
+background:black;
+overflow: scroll;
+z-index:10000;
+display:none;
+}
+
+.flyout:hover + .flyout{
+ display:block;
+}
+.chip {
+    //* display: inline-block; */
+    padding: 0 25px;
+   //*  height: 50px; */
+    font-size: 16px;
+    line-height: 50px;
+    border-radius: 25px;
+    background-color: #f1f1f1;
+}
+
+.chip i {
+    float: left;
+    margin: 0 10px 0 -25px;
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+}
+ </style>
+  <script>
+ var lang="0";
+ </script>
+<style>:root .inset-x-0[x-data="adblockBanner()"], :root #hero a[download="Unicore.zip"], :root body > div[data-captcha-enable="true"] > div.cleanslate[id^="google-captcha-"] > div.captcha-box, :root html > #__cf_challenge_host__, :root html[data-scrapbook-source][data-scrapbook-create][data-scrapbook-title] > body.no-js > div.main-wrapper[role="main"] > div.main-content, :root html > body.body > div.container > div.content > form > table.optoutForm, :root html > body > div.container > form#unsubscribe-form[onsubmit="submitUnsubscribeForm(event)"], :root html[lang] > body:not([class]):not([id]):not([style]) > div.background-container > div.container > div.captcha-box, :root #plcontent > #bw-cf-root, :root body[data-m][style] > footer ~ #plcontent > #plgate, :root div.grid[aria-hidden="true"]:not([id]):not([style]) + main:not([class]):not([id]):not([style]) ~ div[style="position: fixed; inset: 0px; z-index: 2147483647;"]:not([class]):not([id]), :root html[data-page="macos-download"] > body[data-platform="macos"] > .app_wrap, :root body > .main-wrapper > .main-content > .intro > .checkbox-window, :root html > .cfmd-shadow-host, :root .wp-singular > iframe[srcdoc][allowfullscreen][allow*="clipboard-write"][style*="2147483647"], :root html > #nc-cover:not(body), :root body > .cf-root, :root .cjs-container > #checkbox-window, :root .wp-singular > div[data-sm][style*="2147483647"] > iframe[style*="100%"][allow*="clipboard-write"], :root #ipBar + .main, :root #mainBtn[onclick="startVerify()"], :root #turnstile[onclick="handleClick()"], :root body > .page > .verify-row, :root body > .page > #mainVerifyRow, :root body.wp-singular > div[id$="-overlay"] > div[id$="-container"] > div[class*="-container"] > div[id$="-checkbox-window"], :root html[lang] > body.ishome > div.adult + main.main, :root .flex a[href^="https://s.smartfloralab.com/"], :root div[data-ad-slot-name], :root .post-template-default a[href^="https://go."][href*="/smartpop/"], :root .container a[title="AI Jerk OFF"][href][target="_blank"], :root body > #mdl-register.modal.anm-e.regnow, :root .flex a[href^="http://adpostup.com/"], :root #app-root ~ a[href][target="_blank"][style="position: fixed;top: 0;left: 0;width: 100%;height: 100%;display: block;z-index: 9999999;cursor: auto"], :root #wrapper ~ a[href][target="_blank"][style="position: fixed;top: 0;left: 0;width: 100%;height: 100%;display: block;z-index: 9999999;cursor: auto"], :root .header ~ div[style^="position:fixed;inset:0;z-index:2147483647;background:black;opacity:0.01;height:"], :root #app a[href^="https://t.nettrck.store/"], :root img[width="728"][height="90"], :root button.btn[data-openuri*="/4/"], :root #adbtm[onclick="badr();"], :root a[href^="https://www.polybuzz.ai/"] img.responsive-image, :root .kln > a[href^="https://www.polybuzz.ai/"], :root html[lang][style^="--main-bg-color"] > body:not([class]):not([id]) > div#container[style="visibility: visible;"] > div#banner[style="opacity:0"] ~ main:not([class]):not([id]) > div#message, :root #donate > a[href][style][onclick="thank_you()"][target="_blank"][rel="nofollow"], :root .container a[href^="https://insensitiveshoweraudible.com/"], :root .jwplayer ~ div[style="position:absolute;top:0;left:0;width: 100%;height: 100%;z-index:2147483647"], :root div[style^="position: fixed; inset: 0px; z-index: 2147483647; background: black; opacity: 0.01"], :root .skel-layers-fixed a[href*=".com/smartpop/"], :root [style^="position: fixed; inset: 0px; z-index: 2147483647; background-color: transparent; pointer-events: auto; cursor: auto; margin: 0px; padding: 0px; display: block;"], :root body.glue-body > #cf-modal-overlay, :root .ads-iframe:not([style="position: absolute; left: -10px; top: -10px;"]), :root .ad-content:not(:empty), :root div[style="position: fixed; display: block; width: 100%; height: 100%; inset: 0px; background-color: rgba(0, 0, 0, 0); z-index: 300000;"], :root #weatherad:not(:empty), :root #topbannerad:not(:empty), :root #topBannerAd:not(:empty), :root #ad_img:not(:empty), :root #adContext:not(:empty), :root .ad-300x250:not(.ads), :root [data-ad-width]:not([style$="left: -10000px !important; top: -1000px !important;"]):not(.adsbygoogle), :root .adunit:not(.text-ad), :root .adslot_1:not(.text-ad), :root #ads-footer:not([style^="position: absolute; left: -5000px"]), :root a.tdn[href^="https://landing.brazzersnetwork.com/"], :root #ads-1:not([style^="position: absolute; left: -5000px"]), :root #adframe:not(frameset):not([style^="position: absolute; left: -5000px"]), :root #ad_slot:not([style^="position: absolute; left: -5000px"]), :root #ad_big:not([style^="position: absolute; left: -5000px"]), :root #ad_area:not([style^="position: absolute; left: -5000px"]), :root #ad_300:not([style^="position: absolute; left: -5000px"]), :root a[dontfo=""][style$="position: absolute; z-index: 2147483647;"], :root [href^="https://join.enjoyx.com/track/"], :root a[href*=".click/?z="][href*="&n"], :root [href^="//taghaugh.com/"], :root div[class$="player-promo-col"], :root [href^="https://www.safestcontentgate.com/"], :root [href^="//cadsecs.com/"], :root [href^="//mellowads.com/"], :root .cjs-container > #verify-window, :root [href^="https://fireads.online/"], :root html[lang="vi"] .sspp-area, :root html[lang="tr"] > body.has-footer-ad.has-pageskin-desktop a.pageskin-desktop-wrapper, :root html[lang="tr"] #aa-wp .container-ads-adjustment, :root body > a.visible[id][href][target="_blank"], :root body > div[style="position: fixed; inset: 0px; z-index: 2147483647; background: transparent; cursor: pointer;"], :root #videojs ~ div[style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; z-index: 2147483646;"], :root html > #bw-rc-host, :root .close-btn4[onclick="closeAd4()"], :root .close-btn3[onclick="closeAd3()"], :root .close-btn[onclick="closeAd()"], :root #go-to-top + div[id][class], :root .bb ~ main#container .containerAds, :root #midadd:not(:empty), :root #adzerk:not(:empty), :root #advert-header:not(:empty), :root div.card > div#cbRow.checkbox-row[onclick="startVerify()"], :root #tongkatlol ~ script[src^="/shrinke/js/"] ~ .main-content-box > div[style="width:100%;height:110px"], :root body > div[style$="z-index: 2147483647; top: 0px; left: 0px; position: fixed; display: block;"], :root html > body > div.container.m-p > #checkbox-window.checkbox-window, :root .container a[href^="https://seduced.com"][href*="ref="], :root #kt_player .fp-brand, :root a[id][href="https://toolkitspro.com"][rel^="noopener noreferrer"], :root #kt_player #ads_iframe, :root .header-container a[href^="https://candyai.gg/"], :root [src^="//dombnrs.com/"], :root #kt_player ~ #sp-player, :root [href^="https://klsdee.com/"], :root [href^="//producebreed.com/"], :root #modern-player-root ~ div[id^="custom-invisible-overlay-"][class^="custom-popup-overlay-"], :root [href="//xxxrevpushclcdu.com/app.webp"], :root [href^="https://adult.xyz/"], :root .code-block a[href^="https://ewxerd.site/"], :root [href^="https://popcash.net/"], :root a[href^="http://www.poweredbyliquidfire.mobi/"], :root [href^="https://t.mobtyb.com/"], :root [data-lnguri*="vipbox"], :root .reklama:not(.ads), :root a[href^="https://syndication.exdynsrv.com/splash.php"], :root [href*="/afu.php"], :root span[id^="ezoic-pub-ad-placeholder-"], :root ins.adsbygoogle[data-ad-slot], :root ins.adsbygoogle[data-ad-client], :root img[src^="https://s-img.adskeeper.com/"], :root #download a[download="Unicore.zip"], :root guj-ad, :root body[data-clipboard-code] > .main-wrapper, :root gpt-ad, :root div#spot-holder.spot-holder[style="display: block;"], :root div[ow-ad-unit-wrapper], :root div[id^="zergnet-widget"], :root html[lang] > body:not([class]):not([id]):not([style]) > div.container > div.recaptcha-box, :root div[id^="vuukle-ad-"], :root div[id^="taboola-stream-"], :root div[id^="sticky_ad_"], :root div[id^="st"][style^="z-index: 999999999;"], :root div[id^="rc-widget-"], :root html > body > div.content > dl > dd.dd1 > div.min_sider > form#form1[action="unsubscribe.php"], :root div[id^="mrec-leaderboard-"], :root div[id^="gpt_ad_"], :root div[id^="ezoic-pub-ad-"], :root .code-block a[target="_blank"][href^="https://"][href*=".com/"][href*="?key="], :root div[id^="dfp-ad-"], :root div[id^="crt-"][style], :root div[id^="adspot-"], :root a[onclick="openAuc();"], :root ps-connatix-module, :root div[id^="ad_position_"], :root [data-ad-module]:not([style$="left: -10000px !important; top: -1000px !important;"]):not(.adsbygoogle), :root a[id][href="https://chpadblock.com/"][rel^="noopener noreferrer"], :root div[id^="ad-div-"], :root div[id*="ScriptRoot"], :root div[id*="MarketGid"], :root #banner468:not([style^="position: absolute; left: -5000px"]), :root div[data-id-advertdfpconf], :root div[data-dfp-id], :root div[style="top: 0px; left: 0px; width: 1287px; height: 500px; position: fixed; z-index: 2147483647;"], :root hl-adsense, :root div[data-contentexchange-widget], :root div[data-alias="300x250 Ad 2"], :root div[data-adzone], :root #buy-sell-ads:not(:empty), :root div[data-adunit-path], :root div[data-adname], :root div[data-ad-targeting], :root div[data-ad-region], :root div[data-ad-placeholder], :root div[aria-label="Ads"], :root .google-ad:not(.testAd), :root display-ads, :root #ad_space:not([style^="position: absolute; left: -5000px"]), :root display-ad-component, :root atf-ad-slot, :root aside[id^="adrotate_widgets-"], :root div[style^="position:fixed;inset:0px;z-index:2147483647;background:black;opacity:0.01"], :root aside[aria-label="retailmedia.complimentarySponsored"], :root html[lang] > body#body > * > div.cvh.BlockClicksActivityBusy, :root amp-fx-flying-carpet, :root amp-embed[type="taboola"], :root html > #nochain-demo-frame:not(body), :root html[lang="tr"] #aa-wp .rnd-ads-adjustment, :root amp-connatix-player, :root div[id^="google_dfp_"], :root ad-slot, :root a[href^="https://www.purevpn.com/"][href*="&utm_source=aff-"], :root a[href^="https://www.onlineusershielder.com/"], :root html[lang="tr"] > body.has-footer-ad.has-pageskin-desktop a.pageskin-click-right, :root a[href^="https://financeads.net/tc.php?"], :root a[href^="https://www.mrskin.com/tour"], :root a[href^="https://www.infowarsstore.com/"] > img, :root a[href^="https://www.highperformancecpmgate.com/"], :root amp-ad, :root a[href^="https://www.highcpmrevenuenetwork.com/"], :root a[href^="https://www.get-express-vpn.com/offer/"], :root a[href^="https://lnkxt.bannerator.com/"], :root a[href^="https://www.geekbuying.com/dynamic-ads/"], :root #cmdTextDisplay ~ *, :root [href^="https://groorsoa.net/"], :root a[href*=".sadbaguette.com/"], :root a[href^="https://www.financeads.net/tc.php?"], :root a[href^="https://www.effectiveratecpm.com/"], :root [href^="https://www.herbanomic.com/"] > img, :root a[href^="https://www.dql2clk.com/"], :root [data-template-type="nativead"], :root a[href^="https://www.adultempire.com/"][href*="?partner_id="], :root a[href^="https://www.nutaku.net/signup/landing/"], :root a[href^="https://www.dating-finder.com/signup/?ai_d="], :root a[href^="https://wolf-327b.com/"], :root body > .content-wrapper > .cf-wrap, :root [data-ad-manager-id]:not([style$="left: -10000px !important; top: -1000px !important;"]):not(.adsbygoogle), :root a[href^="https://voluum.prom-xcams.com/"], :root a[href^="https://twinrdsyte.com/"], :root .category-ads:not(html):not(body):not(.post), :root a[href^="https://twinrdsrv.com/"], :root [href="https://snvhost.com/"], :root a[href^="https://trk.nfl-online-streams.club/"], :root a[href^="https://tracking.avapartner.com/"], :root a[href^="https://track.wg-aff.com"], :root a[href^="https://track.ultravpn.com/"], :root a[href^="https://track.afcpatrk.com/"], :root [href="https://t.me/Russia_Vs_Ukraine_War3"], :root a[href^="https://track.adform.net/"], :root a[href^="https://torguard.net/aff.php"] > img, :root .menu-item a[href^="https://go.rmhfrtnd.com"], :root [data-identity="adhesive-ad"], :root a[href^="https://tc.tradetracker.net/"] > img, :root a[href^="https://tatrck.com/"], :root [href^="https://zstacklife.com/"] img, :root a[href^="https://click.candyoffers.com/"], :root a[href^="https://t.aslnk.link/"], :root .container a[href^="https://go.mavrtracktor.com/"], :root a[onmousedown^="this.href='https://paid.outbrain.com/network/redir?"], :root a[href^="https://t.ajump1.com/"], :root a[href^="https://t.adating.link/"], :root a[href^="https://go.trackitalltheway.com/"], :root [href^="https://track.fiverr.com/visit/"] > img, :root a[href^="https://syndication.exoclick.com/"], :root a[href^="https://syndication.dynsrvtbg.com/"], :root div[data-alias="300x250 Ad 1"], :root a[href^="https://syndicate.contentsserved.com/"], :root a[href^="https://svb-analytics.trackerrr.com/"], :root a[onmousedown^="this.href='https://paid.outbrain.com/network/redir?"] + .ob_source, :root a[href^="http://www.iyalc.com/"], :root a[href^="https://claring-loccelkin.com/"], :root a[href^="https://stardomcoit.com/"], :root a[href^="https://track.aftrk5.com/"], :root a[href^="https://slkmis.com/"], :root a[href^="https://myclick-2.com/"], :root a[href^="https://sexynearme.com/"], :root a[href^="https://s.zlinkt.com/"], :root a[href^="https://s.zlinkr.com/"], :root bottomadblock, :root a[href^="https://s.zlinkd.com/"], :root a[href^="https://ad.doubleclick.net/"], :root a[href^="https://static.fleshlight.com/images/banners/"], :root a[href^="https://s.zlink7.com/"], :root a[href^="https://s.ma3ion.com/"], :root a[href^="https://www.privateinternetaccess.com/"] > img, :root a[href^="https://s.gentlefieldpattern.com/"], :root a[href^="https://s.eunow4u.com/"], :root a[href^="https://random-affiliate.atimaze.com/"], :root #downloadAd:not(:empty), :root #kt_player > div[style$="display: block;"][style*="inset: 0px;"], :root a[href^="https://quotationfirearmrevision.com/"], :root a[href^="https://pubads.g.doubleclick.net/"], :root a[href^="https://prf.hn/click/"][href*="/camref:"] > img, :root a[href^="https://www.dating-finder.com/?ai_d="], :root a[href^="https://serve.awmdelivery.com/"], :root a[href^="https://prf.hn/click/"][href*="/adref:"] > img, :root .page-layout a[href^="https://hashcounts.com/"], :root app-ad, :root [href^="https://ap.octopuspop.com/click/"] > img, :root a[href^="https://postback1win.com/"], :root html[lang] > body#body > * > div.cv-xwrapper > div.cvc > div.cv-inner, :root [href^="https://go.mavrtracktor.com/"], :root a[href^="https://a.adtng.com/"], :root a[href^="https://playnano.online/offerwalls/?ref="], :root a[href^="https://mmwebhandler.aff-online.com/"], :root a[href^="https://www.bet365.com/"][href*="affiliate="], :root a[href^="https://pb-track.com/"], :root a[href^="https://pb-front.com/"], :root a[href^="https://paid.outbrain.com/network/redir?"], :root a[href^="https://streamate.com/landing/click/"], :root div[class^="Adstyled__AdWrapper-"], :root a[href^="https://osfultrbriolenai.info/"], :root a[href^="https://upsups.click/"], :root a[href^="https://ndt5.net/"], :root a[href^="https://natour.naughtyamerica.com/track/"], :root a.poly-title[href^="https://www.polybuzz.ai/"], :root a[href^="https://mediaserver.entainpartners.com/renderBanner.do?"], :root [data-ad-name], :root a[href^="https://loboclick.com/"], :root a[href^="https://lead1.pl/"], :root .cta-button[onclick="openUpdateModal()"], :root a[href^="https://landing.brazzersnetwork.com/"], :root a[href^="https://join.bannedsextapes.com/track/"], :root [href^="https://exi8ef83z9.com/"], :root a[href^="https://jaxofuna.com/"], :root a[href^="https://italarizege.xyz/"], :root .category-ad:not(html):not(body):not(.post), :root a[href^="https://s.happyleafmotion.com/"], :root a[href^="https://identicaldrench.com/"], :root #adsquare:not([style^="position: absolute; left: -5000px"]), :root a[href^="https://golinks.work/"], :root a[href^="https://go.xxxjmp.com"], :root [class^="div-gpt-ad"]:not([style^="width: 1px; height: 1px; position: absolute; left: -10000px; top: -"]), :root a[href^="https://zirdough.net/"], :root [class^="tile-picker__CitrusBannerContainer-sc-"], :root a[href^="https://go.xxxiijmp.com"], :root .ad-link:not(.adsbox), :root a[href^="https://go.xtbaffiliates.com/"], :root a[href^="https://go.xlviirdr.com"], :root div[class$="-adlabel"], :root a[href^="https://go.xlviiirdr.com"], :root a[href^="https://go.xlivrdr.com"], :root a[href^="https://ismlks.com/"], :root .flex a[href^="https://tt.culinar9sync.com/"], :root [href^="https://www.mypillow.com/"] > img, :root a[href^="https://go.xlirdr.com"], :root [data-css-class="dfp-inarticle"], :root a[href^="https://go.tmrjmp.com"], :root a[href^="https://go.markets.com/visit/?bta="], :root a[href^="https://billing.purevpn.com/aff.php"] > img, :root a[href^="https://go.hpyrdr.com/"], :root [data-lnguri^="https://s3.amazonaws.com"], :root a[href^="https://lijavaxa.com/"], :root a[href^="https://go.goaserv.com/"], :root a[href^="https://go.etoro.com/"] > img, :root a[href^="https://go.dmzjmp.com"], :root a[href^="https://www.bang.com/?aff="], :root #mgb-container > #mgb, :root a[href^="https://go.admjmp.com"], :root a[href^="https://get.surfshark.net/aff_c?"][href*="&aff_id="] > img, :root a[href^="https://datewhisper.life/"], :root a[href^="https://click.linksynergy.com/fs-bin/"] > img, :root a[href^="https://get-link.xyz/"], :root a[href^="https://www.mrskin.com/account/"], :root a[id][href="https://hamrocsit.com"][rel^="noopener noreferrer"], :root a[href^="https://www.adskeeper.com"], :root #vidcloud-player > #overlay-container, :root a[data-redirect^="https://paid.outbrain.com/network/redir?"], :root [href^="https://clicks.affstrack.com/"] > img, :root a[href^="https://engine.phn.doublepimp.com/"], :root a[href^="https://dl-protect.net/"], :root a[href*=".foxqck.com/"], :root a[href^="https://ctosrd.com/"], :root a[href^="https://clixtrac.com/"], :root a[href^="https://clicks.pipaffiliates.com/"], :root #ad_footer:not([style^="position: absolute; left: -5000px"]), :root app-advertisement, :root a[href^="https://getmatchedlocally.com/"], :root a[href^="https://clickins.slixa.com/"], :root a[href^="https://combodef.com/"], :root a[href^="https://click.hoolig.app/"], :root a[href^="https://track.totalav.com/"], :root a[href^="https://ctrdwm.com/"], :root img[src^="https://images.purevpnaffiliates.com"], :root a[href^="https://porntubemate.com/"], :root a[href^="https://clickadilla.com/"], :root a[href^="https://click.dtiserv2.com/"], :root a[href^="https://www.adxsrve.com/"], :root a[href^="https://click.Ggpickaff.com/"], :root a[href^="https://go.awdeliverynet.com/"], :root a[href^="https://go.xlvirdr.com"], :root a[href^="https://cam4com.go2cloud.org/"], :root a[onclick^="window.location.replace('https://random-affiliate.atimaze.com/"], :root a[href^="https://bongacams2.com/track?"], :root a[href^="https://t.ajrkm1.com/"], :root #main-content a[href^="https://hub.buzzaffiliates.com/"], :root a[href^="https://bongacams10.com/track?"], :root [href*="passtechusa.com"], :root a[href^="https://bngpt.com/"], :root a[href^="//hoodingluster.com/"], :root a[href^="https://black77854.com/"], :root a[href^="https://rixofa.com/"], :root a[href^="https://best-experience-cool.com/"], :root [data-taboola-options], :root a[href^="https://believessway.com/"], :root a[href^="https://Click.ggpickaff.com/"], :root a[href^="https://banners.livepartners.com/"], :root a[href^="http://revolvemockerycopper.com/"], :root a[href^="https://awptjmp.com/"], :root a[href^="https://join.sexworld3d.com/track/"], :root a[href^="https://track.cam4tracking.com/"], :root a[href^="https://aweptjmp.com/"], :root a[href^="https://ausoafab.net/"], :root #tabVideo > .rmedia, :root a[href^="https://aj1070.online/"], :root a[href^="https://ads.planetwin365affiliate.com/"], :root div[style="text-align:center;"]:has(> a[href="#"][onclick^="var t=document.getElementById('installCode');"], > a[href="#"][onclick^="var t=document.getElementById('crackCode');"]), :root a[href^="https://ads.leovegas.com/"], :root a[href^="https://a.medfoodhome.com/"], :root .nya-slot[style], :root a[href^="https://a.bestcontentweb.top/"], :root a[href^="https://adultfriendfinder.com/go/"], :root a[href^="https://a.bestcontentoperation.top/"], :root a[href^="https://a2.adform.net/"], :root a[href^="https://a.candyai.love/"], :root .banner-img > .pbl, :root [data-m-ad-id], :root a[href^="https://a-ads.com/"], :root [data-testid^="section-AdRowBillboard"], :root .ad-placeholder:not(#filter_ads_by_classname):not(#detect_ad_empire):not(#detect):not(.adsbox), :root broadstreet-zone-container, :root a[href^="https://ak.psaltauw.net/"], :root a[href^="https://1winpb.com/"], :root [href^="https://wsup.ai/"], :root a[href^="https://123-stream.org/"], :root a[href^="https://in.rabbtrk.com/"], :root a[href^="http://www.h4trck.com/"], :root [href^="https://a.acebet.com/api/click?"], :root #video_player ~ div[id] div[style^="position:fixed;inset:0px;z-index:"], :root a[href^="http://www.friendlyduck.com/AF_"], :root .btn-primary[onclick="showVerification()"], :root a[href^="http://partners.etoro.com/"], :root [href="https://chaturbate.jjgirls.com/"] > img, :root body div#notificationPopup.notificationPopupBlock, :root a[href^="http://cam4com.go2cloud.org/aff_c?"], :root a[href^="https://ads.betfair.com/redirect.aspx?"], :root #leader_ad:not(:empty), :root amp-ad-custom, :root [href^="http://referrer.website/"], :root a[href^="http://trk.globwo.online/"], :root .home a[href^="https://s.zline0.com/"], :root a[href^="https://prf.hn/click/"][href*="/creativeref:"] > img, :root a[href*="&maxads="], :root a[href^="https://1betandgonow.com/"], :root a[href^="http://www.adultempire.com/unlimited/promo?"][href*="&partner_id="], :root a-ad, :root a[href^="https://offhandpump.com/"], :root a[href^="http://stickingrepute.com/"], :root #slashboxes > .deals-rail, :root [href^="http://mypillow.com/"] > img, :root a[href^="http://bongacams.com/track?"], :root .fp-ui > a[href][target="_blank"][style^="position: absolute; inset: 0px;"], :root a[href^="//startgaming.net/tienda/" i], :root a[href^="https://a.medfoodsafety.com/"], :root a[href^="//go.eabids.com/"], :root a[href^=" https://www.friendlyduck.com/AF_"], :root [data-cl-spot-id], :root a[href*="/jump/next.php?r="], :root a[href^="https://chaturbate.com/in/?"], :root div[style^="z-index: 999999; background-image: url(\"data:image/gif;base64,"][style$="position: absolute;"], :root [href^="https://affiliate.fastcomet.com/"] > img, :root #banner728x90:not([style^="position: absolute; left: -5000px"]), :root div[id^="lazyad-"], :root a[href^="http://com-1.pro/"], :root [href^="https://www.profitablegatecpm.com/"], :root a[href*=".cfm?domain="][href*="&fp="], :root #vstr ~ #overlay, :root [id^="section-ad-banner"], :root a[href^="https://go.bushheel.com/"], :root a[href^="https://ctjdwm.com/"], :root body > div.mw[role="main"] > .mc, :root a[href^="https://camfapr.com/landing/click/"], :root div[data-ad-wrapper], :root .gnt_em_vp_c[data-g-s="vp_dk"], :root [href="//sexcams.plus/"], :root a[href*="/go.php?a_aid="], :root [id^="google_ads_iframe_"], :root [id^="ad_slider"], :root html#html[sti][vic][lang] > body#allbody, :root [href^="https://www.onclickperformance.com/"], :root a[href^="https://www.goldenfrog.com/vyprvpn?offer_id="][href*="&aff_id="], :root a[href^="https://wmctjd.com/"], :root a[href*="//jjgirls.com/sex/Chaturbate"], :root [id^="ad-wrap-"], :root a[href^="http://sarcasmadvisor.com/"], :root .ad-slot:not(.adsbox):not(.adsbygoogle), :root [href^="https://www.restoro.com/"], :root [href^="https://www.targetingpartner.com/"], :root .close-btn2[onclick="closeAd2()"], :root a[href^="https://join.virtuallust3d.com/"], :root .section-subheader > .section-hotel-prices-header, :root [href^="https://www.hostg.xyz/"] > img, :root a[href^="http://adultfriendfinder.com/go/"], :root a[href^="https://fastestvpn.com/lifetime-special-deal?a_aid="], :root a[href^="https://tour.mrskin.com/"], :root a[href^="https://s.zlink3.com/"], :root a[href^="http://sneakyadministration.com/"], :root .wrapper a[rel~="sponsored"][href^="https://"][href*=".com/"][href*="?key="], :root [href^="https://www.brighteonstore.com/products/"] img, :root citrus-ad-wrapper, :root a[href^="https://go.grinsbest.com/"], :root [href^="https://www.avantlink.com/click.php"] img, :root html.canvas > body.wp-singular + div[popover="manual"], :root #app a[href^="https://s.smartfloralab.com/"], :root a[href^="https://t.acam.link/"], :root a[href^="https://go.strpjmp.com/"], :root [href^="https://url.totaladblock.com/"], :root div[id^="ad-position-"], :root a[href^="https://www.toprevenuegate.com/"], :root a[href^="https://bc.game/"], :root a[href^="https://bngprm.com/"], :root [href^="https://shiftnetwork.infusionsoft.com/go/"] > img, :root a[href^="https://trk.softonixs.xyz/"], :root [href^="https://wct.link/click?"], :root [href^="//look.utndln.com/offer"], :root div[data-adunit], :root app-large-ad, :root [href^="https://turtlebids.irauctions.com/"] img, :root a[href^="https://iqbroker.com/"][href*="?aff="], :root .p-post-ad:not(html):not(body), :root #vplayer ~ img[id][onclick], :root [href^="https://rpwmct.com/"], :root a[href^="https://go.cmtaffiliates.com/"], :root [href^="https://mylead.global/stl/"] > img, :root [data-testid="adBanner-wrapper"], :root [href^="https://optimizedelite.com/"] > img, :root body > .main-wrapper > .main-content > .intro > #checkbox-window, :root [data-uri^="https://s3.amazonaws.com"], :root [href^="https://mypatriotsupply.com/"] > img, :root a[href^="https://go.rmishe.com/"], :root [href^="https://ilovemyfreedoms.com/landing-"], :root a[href^="https://go.xxxijmp.com"], :root [href^="https://istlnkcl.com/"], :root a[href^="https://go.nordvpn.net/aff"] > img, :root #tongkatlol ~ script[src^="/shrinke/js/"] ~ .main-content-box + .content-box > div[id][style^="position: fixed; display: block; width: 100%;"], :root .\[\&_\.gdprAdTransparencyCogWheelButton\]\:\!pjra-z-\[5\], :root [href^="http://clicks.totemcash.com/"], :root a[href^="https://ad.zanox.com/ppc/"] > img, :root [class~="mailpoet_form_popup_overlay"], :root a[href^="https://www.brazzersnetwork.com/landing/"], :root a[href^="https://explore-site.com/"], :root .AdBody:not(body), :root [href^="https://glersakr.com/"], :root a[href^="https://tm-offers.gamingadult.com/"], :root [href^="https://charmingdatings.life/"], :root [data-id^="div-gpt-ad"], :root a[href^="https://tracker.loropartners.com/"], :root [href^="https://awbbjmp.com/"], :root .post-template-default a[href^="https://www.ourdreamersai13.com/"], :root [href^="http://www.mypillow.com/"] > img, :root a[href^="https://join.virtualtaboo.com/track/"], :root [id^="ad_sky"], :root [name^="google_ads_iframe"], :root [href^="https://go.xlrdr.com"], :root [href*="uselnk.com/"], :root a[href^="https://s.cant3am.com/"], :root .nav-item[href^="https://candyai.gg/"], :root [data-testid^="taboola-"], :root #teaser3[style^="width: 100%;height:0;text-align: center;display: scroll;position:fixed;"], :root a[href*=".adglare.net/"], :root a[href^="https://track.1234sd123.com/"], :root zeus-ad, :root [data-testid="prism-ad-wrapper"], :root [href^="https://antiagingbed.com/discount/"] > img, :root a[href*=".adsrv.eacdn.com/"], :root #teaser1[style^="width:autopx;"], :root [href^="https://www.cloudways.com/en/?id"], :root #modal[doskip][prclck], :root a[href^="https://helmethomicidal.com/"], :root iframe.lazyloaded[data-src^="https://rcm-fe.amazon-adsystem.com/"], :root [data-shutterstock-state], :root sellwild-widget, :root a[href^="https://bodelen.com/"], :root a[href*=".g2afse.com/"], :root a[href^="https://go.hpyjmp.com"], :root iframe[scrolling="no"][sandbox*="allow-popups allow-modals"][style^="width: 100%; height: 100%; border: none;"], :root [href^="https://mystore.com/"] > img, :root html[lang] > body.startnew > div#sections > section#section_uname, :root span[data-ez-ph-id], :root [href^="https://track.aftrk1.com/"], :root html[lang] > body:not([style]) > div.captchaBody, :root #adheader:not([style^="position: absolute; left: -5000px"]), :root div[id^="adngin-"], :root [data-rc-widget], :root a[href^="https://stellarcashflow.net/trck/"], :root [data-mobile-ad-id], :root [href^="https://join.playboyplus.com/track/"], :root html > #bw-cf-root, :root [href^="https://go.smljmp.com/"], :root a[href^="https://gamingadlt.com/?offer="], :root a[href^="https://go.bbrdbr.com"], :root a[href^="https://fc.lc/ref/"], :root body.user-clicked[style="cursor: auto;"] > #root > .app-container, :root a[href^="https://pb-imc.com/"], :root a[href^="https://www8.smartadserver.com/"], :root topadblock, :root a[href^="//s.zlinkd.com/"], :root a[href^="https://adclick.g.doubleclick.net/"], :root [data-freestar-ad][id], :root body > .cf-page-wrap, :root [data-dynamic-ads], :root [data-desktop-ad-id], :root body > #rcOverlay > #rcCard, :root [data-d-ad-id], :root [href^="https://track.wg-aff.com/click"], :root a[href^="https://go.rmhfrtnd.com"], :root [data-asg-ins], :root [data-block-type="ad"], :root [onclick*="content.ad/"], :root [href^="https://go.rdrjmp.com/"], :root a[href^="https://snowdayonline.xyz/"], :root a[href^="https://join.dreamsexworld.com/"], :root a[href^="http://join.brokestraightboys.com/track/"], :root div[id^="div-ads-"], :root [href^="https://rapidgator.net/article/premium/ref/"], :root a[href^="https://track.aftrk3.com/"], :root [href^="https://join3.bannedsextapes.com"], :root [href^="https://join.girlsoutwest.com/"], :root html > body.hold-transition.theme-primary.bg-img[style^="background-image"][style*="wallpaperaccess.com"][style*="background-repeat"][style*="background-size"], :root AMP-AD, :root [data-ad-cls], :root .ad-box:not(#ad-banner):not(:empty), :root body > .wrapper > .card-box > #step-1, :root [data-ez-name], :root a[style="width:100%;height:100%;z-index:10000000000000000;position:absolute;top:0;left:0;"], :root .ob_container .item-container-obpd, :root #ads_top:not(a), :root a[href^="https://go.mnaspm.com/"], :root a[href^="https://service.bv-aff-trx.com/"], :root .ad_slot:not(.text-ad), :root #st-ami + div[id][class*=" "], :root a[href^="https://6-partner.com/"], :root [class^="s2nPlayer"], :root a[href^="https://traffdaq.com/"], :root [data-testid="ad_testID"], :root [href^="https://ad.admitad.com/"], :root [href^="https://mypillow.com/"] > img, :root [data-testid="commercial-label-taboola"], :root a[href^="http://tc.tradetracker.net/"] > img, :root [class^="amp-ad-"], :root .ad_unit:not(.text-ad, .adsbox), :root [href="https://clickaine.com"], :root #playerOverlay[style="position:absolute; z-index:3"], :root a[href^="https://www.liquidfire.mobi/"], :root .grid > .container > #aside-promotion, :root DFP-AD, :root #hero + div.marquee-wrap + section#games + section#features + #download, :root #ads-banner:not([style^="position: absolute; left: -5000px"]), :root AD-SLOT, :root a[href^="https://www.googleadservices.com/pagead/aclk?"] > img, :root body > .security-container[style="opacity: 1; transform: translateY(0px);"], :root a[href^="https://a.bestcontentfood.top/"], :root #kt_player > a[target="_blank"], :root [href^="https://zone.gotrackier.com/"], :root .ad-area:not(.text-ad), :root a[href^="https://ab.advertiserurl.com/aff/"], :root #adSpecial:not(:empty), :root a[data-oburl^="https://paid.outbrain.com/network/redir?"], :root .sidebar-ad:not(.adsbygoogle), :root a[href^="https://s.zlinkn.com/"], :root a[href^="https://go.xxxvjmp.com/"], :root .ads_container:not(.text-ad), :root [class^="adDisplay-module"], :root a[href^="https://t.ajrkm3.com/"], :root in-page-message[doskip], :root [href^="https://aads.com/campaigns/"], :root a[href^="https://juicyads.in/"], :root #ad_728:not([style^="position: absolute; left: -5000px"]), :root div[id^="apn_native_ad_slot_"], :root .adhesion:not(body), :root body > div.captcha-container > div.captcha-card, :root ad-shield-ads, :root a[href^="https://hot-growngames.life/"], :root .ad_box:not(.text-ad), :root [href^="https://wap4dollar.com/ad/nonadult/serve.php"], :root [href="https://jdrucker.com/gold"] > img, :root .fp-player > div[style="position: absolute; inset: 0px; overflow: hidden; z-index: 160; background: transparent; display: block;"], :root .ad-wrap:not(#google_ads_iframe_checktag), :root a[href^="https://www.friendlyduck.com/AF_"], :root html[lang="tr"] #aa-wp + .fixed-footer .footer-ad-container, :root [href^="https://ad1.adfarm1.adition.com/"], :root #teaser3[style^="width:autopx;"], :root a[href^="https://gml-grp.com/"], :root a[href^="https://activate-game.com/"], :root .ob_dual_right > .ob_ads_header ~ .odb_div, :root a[href^="https://wittered-mainging.com/"], :root div[id][style^="position: fixed; inset: 0px; z-index: 2147483647; background: black"][style*="opacity: 0.01"], :root #teaser3[style="width: 100%;text-align: center;display: scroll;position:fixed;bottom: 0;margin: 0 auto;z-index: 103;"], :root html[lang="tr"] > body.has-footer-ad.has-pageskin-desktop a.pageskin-click-left, :root [data-revive-zoneid], :root a[href^="https://go.skinstrip.net"][href*="?campaignId="], :root figure.movie-detail-banner div[style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; z-index: 999; cursor: pointer;"], :root #teaser2[style^="width:autopx;"], :root a[href^="https://losingoldfry.com/"], :root #player div[style$="cursor: pointer; position: absolute; width: 100%; height: 100%; padding: 1rem; z-index: 2147483647;"], :root div[style="position: fixed; inset: 0px; z-index: 2147483647; pointer-events: auto;"], :root .scroll-fixable.rail-right > .deals-rail, :root div[id^="adrotate_widgets-"], :root .Ad-Container:not(.adsbygoogle) { display: none !important; }</style></head>
+<body>
+
+
+<form name="NearbyBBFB" method="post" action="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/stockAvailability.cnt" id="stockff" autocomplete="off">
+
+
+
+
+<!-- added by ameya$STH-->
+
+<meta http-equiv="Content-Security-Policy" content="default-src *; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval'">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta http-equiv="Cache-Control" content="no-store">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<link rel="stylesheet" href="./saved_eraktkosh_files/bbpublic.css">
+<!-- <script language="JavaScript" type="text/javascript" src="/HIS/hisglobal/js/jquery/updated_jquery/jquery_3.6/jquery.min.js"></script>
+<script type="text/javascript" src="/HIS/hisglobal/bootstrap5/bootstrap-5.0.2-dist/js/bootstrap.min.js"></script>
+<link href="/HIS/hisglobal/bootstrap5/bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet">
+
+<script type="text/javascript" src="/HIS/hisglobal/masterutil/js/jquery/security.js"></script>      -->
+
+
+
+<!-- end by ameya -->
+
+
+
+
+
+
+
+
+
+
+
+<!--  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">  -->
+    <div class="preloader" style="display: none;"></div>
+         <!-- Main Header -->
+         <div class="pre-header toggle1">
+            <div class="auto-container clearfix">
+<!--             <a id="text_resize_decrease" class="decreaseFont" id="decreaseFont" href="javascript:;"  title="Decrease font size" role="link">-A</a> -->
+<!-- <a id="text_resize_reset" class="changer" onclick="set_font_size('')" href="javascript:;" title="Reset font size" role="link">A</a> -->
+<!-- <a id="text_resize_increase" class="increaseFont"  href="javascript:;" title="Increase font size" role="link">+A</a> -->
+                    <!--       added by deepanshu -->
+      <div class="header-social d-flex align-items-center">
+      
+         <!--             added by deepanshu -->
+              <a class="beta-version" href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/" target="_blank" title="Beta Version" style="">Beta Version</a>
+
+                  <div class="social-links">
+                  
+                 	 <!--                   code by deepak 20-may-2016 -->
+<!--                  	 <script src="../hisglobal/bbpublic/assets/js/jquery-1.11.1.min.js"></script> -->
+                 	
+						<a style="color: #be232b; background: lightgrey;" class="hvr-bounce-to-top" href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/stockAvailability.cnt#" title="darkbackground" id="dark">A </a>
+						<!-- <a style="color: #be232b; background: lightyellow;"  href="#" title="lightbackground" id="light">A</a> -->
+
+						<a style="color: white; background: #be232b;" class="hvr-bounce-to-top make_greater" href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/stockAvailability.cnt#">A+</a>
+						<a style="color: white; background: #be232b;" class="hvr-bounce-to-top" id="reset" href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/stockAvailability.cnt#">A</a>
+						<a style="color: white; background: #be232b;" class="hvr-bounce-to-top make_smaller" href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/stockAvailability.cnt#">A-</a>
+					<!--                   code by deepak 20-may-2016  end-->
+                <!--  <a id="hindi "href="../bloodbank/transactions/hindihomepage.html" class="hvr-bounce-to-top " style='width:30px;' title="hindihomepage"  >à¤¹à¤¿à¤¨à¥à¤¦à¥&nbsp;</a> -->
+                  <a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/portalScreenReaders.cnt" class="hvr-bounce-to-top spstiny" alt="Screen Readers"><span class="fa fa-sps-f">Screen Readers</span></a>
+                   <!--   <a href="#" class="hvr-bounce-to-top"><span class="fa fa-facebook-f"></span></a>
+                     <a href="#" class="hvr-bounce-to-top"><span class="fa fa-twitter"></span></a>
+                     <a href="#" class="hvr-bounce-to-top"><span class="fa fa-google-plus"></span></a> -->
+                     <!-- <a href="/eRaktKosh/hissso/loginLogin" target="_blank" class="hvr-bounce-to-top"><span class="fa fa-user"></span></a>
+					<a href="/BLDAHIMS/bloodbank/portalLogin.cnt" class="hvr-bounce-to-top"><span class="fa fa-users" title="Portal Login"></span></a> -->
+                  </div>
+                  
+               </div>
+            </div>
+         </div>
+         <header class="main-header fixed-top-header">
+            <div class="auto-container clearfix">
+               <!--Logo-->
+               <div class="logo"><a href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/"><img src="./saved_eraktkosh_files/Rakt5.png" alt="eRaktkosh" title="eRaktkosh"></a></div>
+               <!--Main Menu-->
+               <nav class="main-menu">
+                  <div class="navbar-header">
+                     <!-- Toggle Button -->      
+                     <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                     <span class="icon-bar"></span>
+                     <span class="icon-bar"></span>
+                     <span class="icon-bar"></span>
+                     </button>
+                  </div>
+                  <div class="navbar-collapse collapse clearfix">
+                     
+<ul style="height:10%" class="navigation">
+ <li class="dropdown current "><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/stockAvailability.cnt#" title="About us">About Us</a>
+    <ul class="submenu">
+    <li><a title="Home" href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/">Home</a></li>
+      <li><a title="About eRaktkosh" href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/publicPages/AboutEraktkosh">About eRaktKosh</a></li>
+         <li><a title="All Notifications" href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/publicPages/Notification">Notifications</a></li>
+      	<li><a title="Eraktkosh FAQs" href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/publicPages/FAQs">Eraktkosh FAQs</a></li>
+      	<li><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/transactions/bbpublicindexGallery.html" title="gallery">Gallery</a></li>
+       <li><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/transactions/video.html" title="Video gallery">Video Gallery</a></li>
+         <li><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/contact.cnt" title="Contact No">Contact Us</a></li>
+       <li><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/downloadMobile.cnt" title="Mobile Apps">Mobile Apps</a></li>    
+    </ul> <div class="dropdown-btn"></div></li>
+  <li class="dropdown "><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/stockAvailability.cnt#" title="Downloads">Looking for Blood</a>
+  <ul class="submenu">      
+  <li><a href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/publicPages/bloodAvailabilitySearch" title="Blood Availability">Blood Availability</a></li>
+     <li><a href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/publicPages/bloodBankDirectory" title="Nearby Blood Bank">Blood Bank Directory</a></li>
+   <li><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/portalThalassemiaLogin.cnt" title="Thalassemia Blood Request">Thalassemia Request</a></li>
+
+      </ul>      
+  <div class="dropdown-btn"></div></li>
+
+  <li class="dropdown"><a title="Services" href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/stockAvailability.cnt#">Want to Donate Blood</a>
+    <ul class="submenu">
+    <li><a href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/publicPages/campSchedule" title="Camp Schedule">Blood Donation Camps</a></li> 
+     <li><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/onlineCampRequestNewBB.cnt" title="Register VBD Camp">Register VBD Camp</a></li> 
+     <li><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/onlineDonationRequest_epass.cnt" title="Online Donation Request">Appointment for Blood Bank</a></li>
+    <li><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/portalDonorLogin.cnt" title="My Donations">Donor Login</a></li>  
+ <!--    <li style = "display: none"><a href="/BLDAHIMS/bloodbank/voluntryDonorsGroupRegistration.cnt" title="Voluntary Donor Group">Voluntary Donor Group</a></li>      -->
+    <li><a title="About Blood Donation" href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/donateblood.cnt">About Blood Donation</a></li> 
+
+   
+      
+    </ul> <div class="dropdown-btn"></div></li>
+  
+
+    <li class="dropdown "><a style="" href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/stockAvailability.cnt#"><b>Blood Bank Login</b></a>
+    <ul class="submenu">
+      <li><a href="https://eraktkosh.mohfw.gov.in/eRaktKosh/hissso/loginLogin" target="_blank" title="eRaktkosh Login">eRaktkosh Login</a></li>
+      <li><a href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/publicPages/addBloodBank" title="Add Your Bloodbank">Add Your Bloodbank</a></li>
+	</ul> <div class="dropdown-btn"></div></li>
+					
+
+  
+</ul>
+                  </div>
+               </nav>
+               <!--Main Menu End-->
+            </div>
+         </header>
+         
+<div class="container wrapper">
+<div class="page-header">
+  <h3 class="text-danger">Blood Stock Availability</h3>
+</div>
+
+<!-- <div class="alert alert-warning fade in" id="alertBox"> -->
+<!-- <button type="button" class="close" data-dismiss="alert">&times;</button> -->
+<!--      <span aria-hidden="true" id="alertText"><strong>Warning!</strong> There was a problem.</span> -->
+<!-- </div> -->
+<div class="panel panel-danger">
+  <div class="panel-heading">Search Blood Stock</div>
+  <div class="panel-body">
+    
+  
+<div class="row">
+</div>
+<div class="row">
+<!-- <div class="col-xs-1" align="left"> -->
+<!-- <h5>State: </h5> -->
+<!-- </div>	 -->
+
+
+<div class="col-md-3">
+<!--  <label for="salutation">State: </label> -->
+<select name="stateCode" onchange="loadDistrictList(this.value)" class="form-control" id="stateCode"><option value="-1">Select State</option>
+					<option value="-2">All</option>
+					
+						<option value="35">Andaman and Nicobar Islands</option>
+<option value="28">Andhra Pradesh</option>
+<option value="12">Arunachal Pradesh</option>
+<option value="18">Assam</option>
+<option value="10">Bihar</option>
+<option value="94">Chandigarh</option>
+<option value="22">Chhattisgarh</option>
+<option value="25">Dadra And Nagar Haveli And Daman And Diu</option>
+<option value="97">Delhi</option>
+<option value="30">Goa</option>
+<option value="24">Gujarat</option>
+<option value="96">Haryana</option>
+<option value="92">Himachal Pradesh</option>
+<option value="91">Jammu and Kashmir</option>
+<option value="20">Jharkhand</option>
+<option value="29">Karnataka</option>
+<option value="32">Kerala</option>
+<option value="37">Ladakh</option>
+<option value="31">Lakshadweep</option>
+<option value="23">Madhya Pradesh</option>
+<option value="27">Maharashtra</option>
+<option value="14">Manipur</option>
+<option value="17">Meghalaya</option>
+<option value="15">Mizoram</option>
+<option value="13">Nagaland</option>
+<option value="21">Odisha</option>
+<option value="34">Puducherry</option>
+<option value="93">Punjab</option>
+<option value="98">Rajasthan</option>
+<option value="11">Sikkim</option>
+<option value="33">Tamil Nadu</option>
+<option value="36">Telangana</option>
+<option value="16">Tripura</option>
+<option value="95">Uttarakhand</option>
+<option value="99">Uttar Pradesh</option>
+<option value="19">West Bengal</option></select>
+</div>			 
+
+<div class="col-md-3 lineseparator">
+<!--  <label for="salutation">District: </label> -->
+<select id="distList" class="form-control" onchange="setDistrictCode(this.value)">
+<option value="-1">Select District</option>
+<option value="556">Bagalkot</option><option value="565">Ballari</option><option value="583">Bangalore Rural</option><option value="572">Bangalore Urban</option><option value="555">Belagavi</option><option value="558">Bidar</option><option value="578">Chamarajanagar</option><option value="582">Chikkaballapura</option><option value="570">Chikmagalur</option><option value="566">Chitradurga</option><option value="575">Dakshina Kannada</option><option value="567">Davanagere</option><option value="562">Dharwad</option><option value="561">Gadag</option><option value="574">Hassan</option><option value="564">Haveri</option><option value="721">Kalaburagi</option><option value="576">Kodagu</option><option value="581">Kolar</option><option value="560">Koppal</option><option value="573">Mandya</option><option value="577">Mysore</option><option value="559">Raichur</option><option value="584">Ramanagara</option><option value="568">Shimoga</option><option value="571">Tumkur</option><option value="569">Udupi</option><option value="563">Uttara Kannada</option><option value="764">Vijayanagara</option><option value="722">Vijayapura</option><option value="580">Yadgir</option></select>
+</div>
+
+<!-- <div class="col-md-4 lineseparator">
+<input type="text" class="form-control" id="txtBbname" placeholder="Blood Bank or Hospital Name">
+</div>
+ Uncomment this to enable search via BB Name-->
+ 
+<div class="col-md-0">
+<!-- <div class="input-group">
+<input type="text" class="form-control" id="autocomplete" onFocus="geolocate()" placeholder="Location">
+<div class="input-group-append">
+   <span class="input-group-addon" > <button class='btn btn-danger' onclick="getLocation()"><i class="fa  fa-dot-circle-o danger-text"></i></button></span>
+  </div>
+</div> -->
+
+<!-- <div class="input-group">
+<input type="text" class="form-control" id="autocomplete" onFocus="geolocate()" placeholder="Location">
+  <span style="margin: 0px;padding: 0px;" title="Search Nearby" class="input-group-addon" id="basic-addon2"> <button class='btn btn-danger' onclick="getLocation()"><i class="fa  fa-dot-circle-o danger-text"></i></button></span>
+</div> -->
+
+</div>
+
+<div class="col-md-3">
+<select name="bloodGroupType" onchange="resetComponent(this.value)" class="form-control" id="bgType"><option value="-1">Select Blood Group</option> 
+ 							  
+ 								<option value="18">AB-Ve</option>
+<option value="17">AB+Ve</option>
+<option value="12">A-Ve</option>
+<option value="11">A+Ve</option>
+<option value="14">B-Ve</option>
+<option value="13">B+Ve</option>
+<option value="23">Oh-VE</option>
+<option value="22">Oh+VE</option>
+<option value="16">O-Ve</option>
+<option value="15">O+Ve</option>
+<option value="all">All Blood Groups</option></select> 
+</div>
+
+<div class="col-md-3">
+
+<select name="bloodComponentType" onchange="componentSelected(this.value)" class="form-control" id="bcType"><option value="-1">Select Blood Component</option> 
+ 							  
+ 								<option value="11">Whole Blood</option>
+<option value="14">Single Donor Platelet</option>
+<option value="18">Single Donor Plasma</option>
+<option value="28">Sagm Packed Red Blood Cells</option>
+<option value="23">Random Donor Platelets</option>
+<option value="16">Platelet Rich Plasma</option>
+<option value="20">Platelet Concentrate</option>
+<option value="19">Plasma</option>
+<option value="12">Packed Red Blood Cells</option>
+<option value="30">Leukoreduced Rbc</option>
+<option value="29">Irradiated RBC</option>
+<option value="34">Frozen Plasma</option>
+<option value="13">Fresh Frozen Plasma</option>
+<option value="17">Cryoprecipitate</option>
+<option value="21">Cryo Poor Plasma</option>
+<option value="33">Buffy Coat</option></select> 
+
+
+</div>
+
+<br>
+<br>
+
+</div>
+</div>
+</div>
+
+<div class="row">
+<div class="col-md-12" align="center">
+
+<button type="button" id="searchButton" class="btn btn-danger" onclick="getBloodBankList()">Search</button>
+</div>
+</div>
+
+
+<div class="row">
+<div id="bblist">
+<h5 align="right"><span id="latlon" class="label label-info"></span></h5>
+<h5 align="right"><span id="currentLocation" class="label label-info"></span></h5>
+<!-- <p id="latlon"></p> -->
+</div>
+
+<div class="alert alert-dismissable">
+  <a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/stockAvailability.cnt#" class="close" data-dismiss="alert" aria-label="close">×</a>
+  
+  <div class="row">
+  
+ <!--  <div class='col-sm-2 col-xs-12'> 
+  Showing results on:
+  </div>
+  
+  <div class='col-sm-2  col-xs-12 searchCriteria searchCriteriaState'>
+  <div class=" row chip state">
+  		<div class='col-sm-3 col-xs-1'>
+  		<span class="fa-stack fa-lg">
+			  <i class="fa fa-circle fa-stack-2x"></i>
+			  <i class="fa fa-flag fa-stack-1x fa-inverse"></i>
+		</span> 
+  		</div>
+	  <div class="col-sm-9 col-xs-10" id="stateText">Haryana</div>
+ </div>
+  </div>
+  
+    <div class='col-sm-2 col-xs-12 searchCriteria searchCriteriaDistrict'>
+  <div class=" row chip state">
+  		<div class='col-sm-3 col-xs-1'>
+  		<span class="fa-stack fa-lg">
+			  <i class="fa fa-circle fa-stack-2x"></i>
+			  <i class="fa fa-building fa-stack-1x fa-inverse"></i>
+		</span> 
+  		</div>
+	  <div class="col-sm-9 col-xs-10" id="districtText">Hissar</div>
+ </div>
+  </div>
+  
+   <div class='col-sm-5 col-xs-12 searchCriteria searchCriteriaLocation'>
+  <div class=" row chip state">
+  		<div class='col-sm-1 col-xs-1'>
+  		<span class="fa-stack fa-lg">
+			  <i class="fa fa-circle fa-stack-2x"></i>
+			  <i class="fa fa-map-marker fa-stack-1x fa-inverse"></i>
+		</span> 
+  		</div>
+	  <div class="col-sm-11 col-xs-10" id="locationText">Sector 62 Noida</div>
+ </div>
+  </div> -->
+ 
+  <div class="col-sm-12 col-xs-12 searchCriteria searchCriteriaALL" style="display: none;">
+  <div class=" row chip state">
+  		<div class="col-sm-1 col-xs-1">
+  		<span class="fa-stack fa-lg">
+			  <i class="fa fa-circle fa-stack-2x"></i>
+			  <i class="fa fa-calendar fa-stack-1x fa-inverse"></i>
+		</span> 
+  		</div>
+	  <div class="col-sm-11 col-xs-10" id="allStockText"><b>Select State and/or District for stock availability.</b></div>
+ </div>
+  </div>
+  
+ <!--  <div class='col-sm-4 col-xs-12 searchCriteria searchCriteriaBB'>
+  <div class=" row chip state">
+  		<div class='col-sm-1 col-xs-1'>
+  		<span class="fa-stack fa-lg">
+			  <i class="fa fa-circle fa-stack-2x"></i>
+			  <i class="fa fa-hospital-o fa-stack-1x fa-inverse"></i>
+		</span> 
+  		</div>
+	  <div class="col-sm-11 col-xs-10" id="bloodbankText">Blood Bank</div>
+ </div>
+  </div> -->
+  
+ <!--  <div class='col-sm-2 col-xs-12 searchCriteria searchCriteriaComp'>
+  <div class=" row chip state">
+  		<div class='col-sm-3 col-xs-1'>
+  		<span class="fa-stack fa-lg">
+			  <i class="fa fa-circle fa-stack-2x"></i>
+			  <i class="fa fa-thermometer-full fa-stack-1x fa-inverse"></i>
+		</span> 
+  		</div>
+ 	  <div class="col-sm-9 col-xs-10" id="componentText">Whole Blood</div>
+ </div>
+  </div> -->
+ 
+ <!--  <div class='col-sm-2 col-xs-12 searchCriteria searchCriteriaBGText'>
+  <div class=" row chip state">
+  		<div class='col-sm-3 col-xs-1'>
+  		<span class="fa-stack fa-lg">
+			  <i class="fa fa-circle fa-stack-2x"></i>
+			  <i class="fa fa-tint fa-stack-1x fa-inverse"></i>
+		</span> 
+  		</div>
+	  <div class="col-sm-9 col-xs-10" id="bloodGroupText">All</div>
+ </div>
+  </div> -->
+  
+  
+</div>
+</div>
+<ul class="legend">
+    <li class="legendtext"><span class="govt"></span> Government Blood Banks</li>
+    <li class="legendtext"><span class="others"></span> Other Blood Blanks</li>    
+</ul>
+<div id="example-table_wrapper" class="dataTables_wrapper"><div class="dataTables_length" id="example-table_length"><label>Show <select name="example-table_length" aria-controls="example-table" class=""><option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option></select> entries</label></div><div id="example-table_filter" class="dataTables_filter"><label>Search:<input type="search" class="" placeholder="" aria-controls="example-table"></label></div><table id="example-table" class="table table-bordered table-hover dataTable dtr-inline" role="grid" aria-describedby="example-table_info" style="width: 1172px;">
+  	
+  <tbody>
+  <tr role="row" class="odd"><td class="sorting_1" tabindex="0">1</td><td>Bangalore Blood Centre And Diagnostic Laboratory<br>NO 141, 3RD FLOOR NEAR 8TH CROSS MARGOSA ROAD, MALLESHWARAM OPPOSITE SUDARSHAN SILK, Malleshwaram, Bangalore, Bangalore Urban, Karnataka<br>Phone: 9886747992 ,Fax: -, Email: bangalorebloodbank1994@gmail.com</td><td>Private</td><td><p class="text-danger"><b>Whole Blood</b>Not Available Search for another Component</p></td><td>2026-12-28 11:08:00</td><td>Blood Bank</td></tr><tr role="row" class="even"><td class="sorting_1" tabindex="0">2</td><td>Jayanagar Volunatry Blood Centre<br>Vajra s, 1st floor,1445 n 1482 28th main road,south A n B cr, , Bangalore, Bangalore Urban, Karnataka<br>Phone: 9342171911 ,Fax: -, Email: jayanagarbloodbank24hrs@gmail.com</td><td>Charitable/Vol</td><td><p class="text-danger"><b>Whole Blood</b>Not Available Search for another Component</p></td><td>2026-12-28 11:00:55</td><td>Blood Bank</td></tr><tr role="row" class="odd" style="background-color: rgb(240, 170, 173);"><td class="sorting_1" tabindex="0">3</td><td>K C General Hospital Blood Centre, Bangalore<br>K C General hospital, Mallashwaram, Bangalore, , Bangalore, Bangalore Urban, Karnataka<br>Phone: 9902178900 ,Fax: -, Email: bloodbankkcg@gmail.com</td><td>Govt.</td><td><p class="text-danger"><b>Whole Blood</b>Not Available Search for another Component</p></td><td>2026-12-28 10:48:35</td><td>Blood Bank</td></tr><tr role="row" class="even"><td class="sorting_1" tabindex="0">4</td><td>Amulya Blood Centre Amulya Trust<br>R N Arcade, No.13. 2 nd Floor, 60 feet Road, 2 nd Stage, KHB, , Bangalore, Bangalore Urban, Karnataka<br>Phone: 8884881610 ,Fax: -, Email: amulyatrust1999@gmail.com</td><td>Charitable/Vol</td><td><p class="text-danger"><b>Whole Blood</b>Not Available Search for another Component</p></td><td>2026-12-28 10:43:40</td><td>Blood Bank</td></tr><tr role="row" class="odd"><td class="sorting_1" tabindex="0">5</td><td>Red Life Blood Centre<br>4th Floor, Hesaragatta Road Above Nikhil Netrlaya, Near Baga, , Banglore, Bangalore Urban, Karnataka<br>Phone: 9663186456 ,Fax: -, Email: redlifebloodcentre@gmail.com</td><td>Charitable/Vol</td><td><p class="text-danger"><b>Whole Blood</b>Not Available Search for another Component</p></td><td>2026-12-28 10:11:23</td><td>Blood Bank</td></tr><tr role="row" class="even"><td class="sorting_1" tabindex="0">6</td><td>Akshaya Voluntary Blood Centre<br>968, 41 Cross, 3rd Block, opp to ESI Hospital, Near Kapilsag, Rajajinagar, Bangalore , Bangalore, Bangalore Urban, Karnataka<br>Phone: 9880612994 ,Fax: 1234567890, Email: akshaybb02@gmail.com</td><td>Private</td><td><p class="text-danger"><b>Whole Blood</b>Not Available Search for another Component</p></td><td>2026-12-28 10:06:17</td><td>Blood Bank</td></tr><tr role="row" class="odd"><td class="sorting_1" tabindex="0">7</td><td>Sri Manyatha Blood Centre<br>4TH F loor, Palm Arcade, No 153C, 1st Stage,, 4h Block, HBR Layout, Bangalore, Bangalore, Bangalore Urban, Karnataka<br>Phone: 9880612994 ,Fax: 1234567890, Email: Srimanyathavbc@gmail.com</td><td>Private</td><td><p class="text-danger"><b>Whole Blood</b>Not Available Search for another Component</p></td><td>2026-12-28 10:03:17</td><td>Blood Bank</td></tr><tr role="row" class="even"><td class="sorting_1" tabindex="0">8</td><td>People Tree Hospital Blood Storage Center (Bsu)<br>TMI Healthcare Pvt. Ltd.2, Tumkur Road, Goraguntepalya, (Opp Taj Vivanta) Yeshwanthpur, Bangalore, Bangalore Urban, Karnataka<br>Phone: 7026616611 ,Fax: -, Email: drsuraksha@peopletreehospitals.com</td><td>Private</td><td><p class="text-danger"><b>Whole Blood</b>Not Available Search for another Component</p></td><td>2026-12-28 10:02:26</td><td>BSU</td></tr><tr role="row" class="odd" style="background-color: rgb(240, 170, 173);"><td class="sorting_1" tabindex="0">9</td><td>Sir C.V.Raman General Hospital Blood Bank<br>SIR C.V.RAMAN GENERAL HOSPITAL, 8O FEET ROAD, INDIRANAGAR, B, MICHEAL PALYA, BANGALORE, Bangalore Urban, Karnataka<br>Phone: 9886012493 ,Fax: -, Email: Bb319.ghibengaluru@gmail.com</td><td>Govt.</td><td><p class="text-danger"><b>Whole Blood</b>Not Available Search for another Component</p></td><td>2026-12-28 09:55:55</td><td>Blood Bank</td></tr><tr role="row" class="even"><td class="sorting_1" tabindex="0">10</td><td>Lions Blood Center Wilson Garden<br>#02, 3rd floor, sriven rag landmark, hosur main road Wilson , Vijayanagar, Bengaluru, Bangalore Urban, Karnataka<br>Phone: 6366755512 ,Fax: -, Email: lionsbloodbankwlgn@gmail.com</td><td>Charitable/Vol</td><td><p class="text-danger"><b>Whole Blood</b>Not Available Search for another Component</p></td><td>2026-12-28 09:53:10</td><td>Blood Bank</td></tr></tbody>
+  <tfoot> <tr><td colspan="6" rowspan="1"> <strong><!-- Disclaimer: The data shown is from the pilot run of e-RaktKosh. Actual data may vary. --></strong> </td></tr></tfoot>
+<thead class="bgtablered">
+  <tr role="row"><th class="sorting_asc" tabindex="0" aria-controls="example-table" rowspan="1" colspan="1" aria-label="S.No.: activate to sort column descending" style="width: 40.9844px; min-width: 40.9844px;" aria-sort="ascending">S.No.</th><th class="sorting" tabindex="0" aria-controls="example-table" rowspan="1" colspan="1" aria-label="Blood Bank: activate to sort column ascending" style="width: 449.219px; min-width: 449.219px;">Blood Bank</th><th class="sorting" tabindex="0" aria-controls="example-table" rowspan="1" colspan="1" aria-label=" Category : activate to sort column ascending" style="width: 99.9844px; min-width: 99.9844px;"> Category </th><th class="sorting" tabindex="0" aria-controls="example-table" rowspan="1" colspan="1" aria-label="Availability: activate to sort column ascending" style="width: 285.109px; min-width: 285.109px;">Availability</th><th class="sorting" tabindex="0" aria-controls="example-table" rowspan="1" colspan="1" aria-label="Last Updated: activate to sort column ascending" style="width: 128.703px; min-width: 128.703px;">Last Updated</th><th class="sorting" tabindex="0" aria-controls="example-table" rowspan="1" colspan="1" aria-label=" Type : activate to sort column ascending" style="width: 58px; min-width: 58px;"> Type </th></tr></thead></table><div class="dataTables_info" id="example-table_info" role="status" aria-live="polite">Showing 1 to 10 of 96 entries</div><div class="dataTables_paginate paging_simple_numbers" id="example-table_paginate"><a class="paginate_button previous disabled" aria-controls="example-table" data-dt-idx="0" tabindex="0" id="example-table_previous">Previous</a><span><a class="paginate_button current" aria-controls="example-table" data-dt-idx="1" tabindex="0">1</a><a class="paginate_button " aria-controls="example-table" data-dt-idx="2" tabindex="0">2</a><a class="paginate_button " aria-controls="example-table" data-dt-idx="3" tabindex="0">3</a><a class="paginate_button " aria-controls="example-table" data-dt-idx="4" tabindex="0">4</a><a class="paginate_button " aria-controls="example-table" data-dt-idx="5" tabindex="0">5</a><span class="ellipsis">…</span><a class="paginate_button " aria-controls="example-table" data-dt-idx="6" tabindex="0">10</a></span><a class="paginate_button next" aria-controls="example-table" data-dt-idx="7" tabindex="0" id="example-table_next">Next</a></div></div>
+</div>
+
+ <div class="push"></div>
+</div>
+    <style>
+#mylink:hover{
+	background-color: yellow;
+	color: black;
+}
+#mylink2:hover{
+background-color: yellow;
+}
+	
+</style>
+ <footer class="main-footer">
+            <!--Footer Upper-->
+            <!--Footer Lower-->
+            <div class="footer-lower">
+              <div class="auto-container sitemap">
+                <div class="auto-container sitemap">
+                  <div class="row clearfix">
+                    <div class="col-md-3 col-sm-12 col-xs-12  wow bounceInLeft animated" style="visibility: visible; animation-name: bounceInLeft;">
+                    <h3 class="text-left">Looking for Blood</h3>
+                    <ul style="line-height:165%">
+                    	<li><a href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/publicPages/bloodAvailabilitySearch">Blood Availability</a></li>
+                    	<li><a href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/publicPages/bloodBankDirectory">Blood Bank Directory</a></li>
+                    	<li><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/portalThalassemiaLogin.cnt">Thalassemia Request</a></li>                    					  
+					</ul>
+                    </div>
+                    <div class="col-md-3 col-sm-12 col-xs-12  wow bounceInLeft animated" style="visibility: visible; animation-name: bounceInLeft;">
+                    <h3 class="text-left">Want to Donate Blood</h3>
+                    <ul style="line-height:165%">
+                       <li><a href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/publicPages/campSchedule">Blood Donation Camps</a></li>                    
+					  <li style="display: none"><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/onlineDonationRequest.cnt">Appointment for Blood Bank</a></li>
+					  <li><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/portalDonorLogin.cnt">Donor Login</a></li>
+					<!--   <li style = "display: none"><a href="/BLDAHIMS/bloodbank/voluntryDonorsGroupRegistration.cnt" title="Voluntary Donor Group">Voluntary Donor Group</a></li> 	 -->
+					  <li><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/donateblood.cnt">About Blood Donation</a></li>		
+					    <li><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/onlineCampRequestNewBB.cnt" title="Register VBD Camp">Register VBD Camp</a></li> 
+   	  						  				
+					  
+					</ul>
+                    </div>
+                    <div class="col-md-3 col-sm-12 col-xs-12  wow bounceInLeft animated" style="visibility: visible; animation-name: bounceInLeft;">
+                    <h3 class="text-left">Blood Bank Login</h3>
+                    <ul style="line-height:165%">
+					   <li><a href="https://eraktkosh.mohfw.gov.in/eRaktKosh/hissso/loginLogin">eRaktkosh Login</a></li>
+					  <li><a href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/publicPages/addBloodBank">Add your Blood Bank</a></li>					 
+					</ul>
+                    </div>
+                    <!-- <div style='border-right: 1px solid #616161;border-left: 1px solid #616161;' class='col-md-4 col-sm-12 col-xs-12  wow bounceInLeft'>
+                     <h3 class='text-left'>Login</h3>
+                     <ul style='line-height:165%'>
+					  
+					  <li><a href='/BLDAHIMS/bloodbank/portalDonorLogin.cnt'>My Donations</a></li>
+					  <dd><a href='/eRaktKosh/hissso/loginLogin'>Portal Login</a></dd>
+					 
+					  
+					</ul>
+                    </div> -->
+                    <div class="col-md-3 col-sm-12 col-xs-12  wow bounceInLeft animated" style="visibility: visible; animation-name: bounceInLeft;">
+                   <h3 class="text-left">About Us</h3>
+                   <ul style="line-height:165%">                   
+					  
+					 <!--  <li><a href='/BLDAHIMS/bloodbank/aboutNHM.cnt'>About NHM Initiatives</a></li> -->
+					   <li><a href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/publicPages/AboutEraktkosh">About eRaktkosh</a></li> 
+					    <li><a title="All Notifications" href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/publicPages/Notification">Notifications</a></li>
+					    <li><a title="Eraktkosh FAQs" href="https://eraktkosh.mohfw.gov.in/eraktkoshPortal/#/publicPages/FAQs">Eraktkosh FAQs</a></li>
+					  <li><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/transactions/bbpublicindexGallery.html">Gallery</a></li>
+					  <li><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/transactions/video.html" title="Video gallery">Video Gallery</a></li>
+					   <li><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/contact.cnt" title="Contact No">Contact Us</a></li>
+       				   <li><a href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/downloadMobile.cnt" title="Mobile Apps">Mobile Apps</a></li>    
+					   
+					</ul>          
+                      </div>
+                     
+               </div>
+            </div>
+            
+                  
+               <div class="auto-container">
+                  <div class="row clearfix">
+                     <!--Footer Logo-->
+                     
+				 		<div class="col-md-6 col-sm-12 col-xs-12 footer-logo text-center "><span id="copyYear">© 2016 -2026</span>  <a href="http://mohfw.nic.in/" target="_blank">by Ministry of Health and Family Welfare</a> </div>
+                      <div class="col-md-6 col-sm-12 col-xs-12 footer-logo text-center ">  ®&nbsp;Designed and Devloped by<a href="http://cdac.in/" target="_blank"> Centre for Development of Advanced Computing</a> </div>                  
+                      	<div class="col-md-12 col-sm-12 col-xs-12 footer-logo text-center ">
+                      <span><a id="mylink" href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/termsAndConditions.cnt">Terms &amp; Conditions</a></span> | <span><a id="mylink" href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/privacyPolicy.cnt">Privacy Policy</a></span> | <span><a id="mylink" href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/accessibilityStmt.cnt">Accessibility Statement</a></span> | <span id="updatetime">Last Updated : Dec 28 2026</span> | <span><a id="mylink" href="https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/eraktkoshSiteMap.cnt">Site Map</a></span>
+                      </div>
+                      </div>
+                      
+                      <script>
+                      document.getElementById('copyYear').innerHTML="&copy; 2016 -" + new Date().getFullYear();
+                      var d = (new Date()).toString().split(' ').splice(1,3).join(' ');
+                      document.getElementById('updatetime').innerHTML="Last Updated : " + d;
+                      </script>
+                     
+               </div>
+            </div>
+            </div>
+            
+         </footer>		
+<!-- <div class="container"> -->
+<!-- <div class = "row"> -->
+<!-- <div> -->
+<!-- <input type="text" id="address"/> -->
+<!-- <button id="getCoordinates" onclick="geoCodeAddress()">GeoCode</button> -->
+<!-- <p id = "Location">Click GeoCode for Location</p> -->
+<!-- </div> -->
+<!-- </div> -->
+<!-- </div> -->
+<!-- <div id="map-canvas" style="height:100%; width:100%;position:absolute;"> -->
+<!--          <div id="map"></div> -->
+<!--     </div> -->
+<input type="hidden" name="hmode" value="">
+<input type="hidden" id="dCode" name="districtCode" value="572">
+<input type="hidden" id="sCode" name="stateCode" value="29">
+<input type="hidden" id="lat" name="latitude" value="-1">
+<input type="hidden" id="lon" name="longitude" value="-1">
+<input type="hidden" id="searchMode" name="searchMode" value="2">
+<input type="hidden" id="bloodGroup" name="bloodGroup" value="all">
+<input type="hidden" id="bloodComponent" name="bloodComponent" value="11">
+<input type="hidden" id="searchString" name="searchString" value="">
+
+
+
+
+		<script src="./saved_eraktkosh_files/jquery.dataTables.stock.min.js.download"></script>
+<script src="./saved_eraktkosh_files/fnReloadAjax.js.download"></script>
+<!-- <script src="../hisglobal/bbpublic/assets/js/bootstrap.min.js"></script>
+ -->
+<!-- <script src="https://maps.googleapis.com/maps/api/js?v=3.exp&libraries=places&key=AIzaSyB9o2-H1VP2p3JwxC8f-yr_Le7UpuwovPE"
+        async defer></script> -->
+<script src="./saved_eraktkosh_files/dataTables.fixedHeader.min.js.download"></script>
+<script src="./saved_eraktkosh_files/dataTables.responsive.min.js.download"></script>
+<script src="./saved_eraktkosh_files/jquery.easy-autocomplete.min.js.download"></script>     
+<script src="./saved_eraktkosh_files/bbpublic.js.download" type="text/javascript"></script>
+<!-- Do not modify this include list -->
+<!--  <script src="../hisglobal/bbpublic/assets/elements/js/bootstrap.min.js"></script> -->
+<!-- <script src="http://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js" integrity="sha384-0mSbJDEHialfmuBBQP6A4Qrprq5OVfW37PRR3j5ELqxss1yVqOtnepnHVP9aJ7xS" crossorigin="anonymous"></script> -->
+
+<!--[if lt IE 9]><script src="../../hisglobal/bbpublic/assets/js/html5shiv.min.js"></script><![endif]-->
+      <!--[if lt IE 9]><script src="../../hisglobal/bbpublic/assets/js/respond.min.js"></script><![endif]-->
+      <script src="./saved_eraktkosh_files/wow.js.download"></script>
+      <script src="./saved_eraktkosh_files/script.js.download"></script>
+<!--       <script type="text/javascript" src="../hisglobal/bbpublic/assets/elements/js/captcha.js"></script> -->
+       <script src="./saved_eraktkosh_files/modernizr-custom.js.download"></script>
+       
+       <script type="text/javascript">
+     //code by deepak
+     //**************************************************************************//
+
+     	
+     var transformZoom = 1;
+       var cssZoom = 100;
+
+       
+       
+       $('.make_greater').click(function() {
+       //alert('hello');
+         var step;
+
+         if (Modernizr.testProp('zoom') === true) {
+     	
+           step = 5;
+           cssZoom += step;
+           $('body').css('zoom', ' ' + cssZoom + '%');
+         } else {
+           console.log('no css zoom');
+           step = 0.05;
+           transformZoom += step;
+     	  
+           $('html').css('MozTransform', 'scale(' + transformZoom + ',' + transformZoom + ')');
+           $('html').css('transform-origin', 'top center');
+         }
+       });
+       
+       
+       
+
+       $('.make_smaller').click(function() {
+         var step;
+         //only firefox create problem
+         if (Modernizr.testProp('zoom') === true) {
+           console.log('CSS zoom supported');
+
+           step = 5;
+           cssZoom -= step;
+           $('body').css('zoom', ' ' + cssZoom + '%');
+         } else {
+           console.log('no css zoom');
+           step = 0.05;
+           transformZoom -= step;
+           $('html').css('MozTransform', 'scale(' + transformZoom + ',' + transformZoom + ')');
+     	console.log('no css zoom 1');
+           $('html').css('transform-origin', 'top center');
+     	console.log('no css zoom 2');
+         }
+       });
+       
+       
+       $('#reset').click(function(){  
+           //$("*").css("font-size", 14);   
+     	  // document.body.style.zoom="100%"
+     	  cssZoom = 100;
+     	 if (Modernizr.testProp('zoom') === true) {
+     	   $('body').css('zoom', ' ' + 100 + '%');
+     	   }
+     	  else 
+     	  {
+     	      console.log('no css zoom');
+     	     transformZoom = 1;
+     	     $('html').css('MozTransform', 'scale(' + 1 + ',' + 1 + ')');
+     	      $('html').css('transform-origin', 'top center');
+     	    }
+     	 console.log('cssZoom');
+       });
+<!--
+//************************************************************************//
+
+//-->
+$("#dark").click(function(){ 
+	 
+	   $("section").toggleClass("darkbg1");
+	   $("header").toggleClass("darkbg1");
+	   $("ul").toggleClass("darkbg1");
+	   $("li").toggleClass("darkbg1");
+	   $("a").toggleClass("darkbg2");
+    	$("hr").toggleClass("darkbg2");
+    	$("td").toggleClass("darkbg3");
+    	
+	$(".toggle1").toggleClass("darkbg1");
+	$(".toggle2").toggleClass("darkbg2");
+	$("body").toggleClass("darkbg1");
+//	$(".toggle3").toggleClass("darkbg3");
+
+	
+	
+});
+
+
+
+$(function(){
+	$('a[href^="http"]').each(function() {
+		$(this).on('click',function(){ return external_link()}); 
+	});
+	
+	
+});
+
+function external_link() {
+	  return 1 == confirm('Youre about to leave www.eRaktKosh.in.\nThis is a link to external website/content. This site does not belong to eRaktkosh and hence eRaktkosh shall not be liable in any case.\nPlease Continue at your own risk.') ? !0 : !1
+	}
+$.urlParam = function(name){
+	    var results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.href);
+	    if (results==null){
+	       return null;
+	    }
+	    else{
+	       return results[1] || 0;
+	    }
+	}
+</script>
+<script>
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+ga('create', 'UA-73827792-1', 'auto');
+ga('send', 'pageview');
+</script>
+<input type="hidden" id="abfhttf" name="abfhttf" value="%5Cu0057%5Cu0033%5Cu0073%5Cu0069%5Cu0062%5Cu006d%5Cu0046%5Cu0074%5Cu005a%5Cu0053%5Cu0049%5Cu0036%5Cu0049%5Cu006e%5Cu004e%5Cu0030%5Cu0059%5Cu0058%5Cu0052%5Cu006c%5Cu0051%5Cu0032%5Cu0039%5Cu006b%5Cu005a%5Cu0053%5Cu0049%5Cu0073%5Cu0049%5Cu006e%5Cu005a%5Cu0068%5Cu0062%5Cu0048%5Cu0056%5Cu006c%5Cu0049%5Cu006a%5Cu006f%5Cu0069%5Cu004d%5Cu006a%5Cu006b%5Cu0069%5Cu0066%5Cu0053%5Cu0078%5Cu0037%5Cu0049%5Cu006d%5Cu0035%5Cu0068%5Cu0062%5Cu0057%5Cu0055%5Cu0069%5Cu004f%5Cu0069%5Cu004a%5Cu006b%5Cu0061%5Cu0058%5Cu004e%5Cu0030%5Cu0063%5Cu006d%5Cu006c%5Cu006a%5Cu0064%5Cu0045%5Cu004e%5Cu0076%5Cu005a%5Cu0047%5Cu0055%5Cu0069%5Cu004c%5Cu0043%5Cu004a%5Cu0032%5Cu0059%5Cu0057%5Cu0078%5Cu0031%5Cu005a%5Cu0053%5Cu0049%5Cu0036%5Cu0049%5Cu006a%5Cu0055%5Cu0033%5Cu004d%5Cu0069%5Cu004a%5Cu0039%5Cu004c%5Cu0048%5Cu0073%5Cu0069%5Cu0062%5Cu006d%5Cu0046%5Cu0074%5Cu005a%5Cu0053%5Cu0049%5Cu0036%5Cu0049%5Cu006d%5Cu004a%5Cu0073%5Cu0062%5Cu0032%5Cu0039%5Cu006b%5Cu0052%5Cu0033%5Cu004a%5Cu0076%5Cu0064%5Cu0058%5Cu0041%5Cu0069%5Cu004c%5Cu0043%5Cu004a%5Cu0032%5Cu0059%5Cu0057%5Cu0078%5Cu0031%5Cu005a%5Cu0053%5Cu0049%5Cu0036%5Cu0049%5Cu006d%5Cu0046%5Cu0073%5Cu0062%5Cu0043%5Cu004a%5Cu0039%5Cu004c%5Cu0048%5Cu0073%5Cu0069%5Cu0062%5Cu006d%5Cu0046%5Cu0074%5Cu005a%5Cu0053%5Cu0049%5Cu0036%5Cu0049%5Cu006d%5Cu004a%5Cu0073%5Cu0062%5Cu0032%5Cu0039%5Cu006b%5Cu0051%5Cu0032%5Cu0039%5Cu0074%5Cu0063%5Cu0047%5Cu0039%5Cu0075%5Cu005a%5Cu0057%5Cu0035%5Cu0030%5Cu0049%5Cu0069%5Cu0077%5Cu0069%5Cu0064%5Cu006d%5Cu0046%5Cu0073%5Cu0064%5Cu0057%5Cu0055%5Cu0069%5Cu004f%5Cu0069%5Cu0049%5Cu0078%5Cu004d%5Cu0053%5Cu004a%5Cu0039%5Cu004c%5Cu0048%5Cu0073%5Cu0069%5Cu0062%5Cu006d%5Cu0046%5Cu0074%5Cu005a%5Cu0053%5Cu0049%5Cu0036%5Cu0049%5Cu006d%5Cu0078%5Cu0068%5Cu0062%5Cu006d%5Cu0063%5Cu0069%5Cu004c%5Cu0043%5Cu004a%5Cu0032%5Cu0059%5Cu0057%5Cu0078%5Cu0031%5Cu005a%5Cu0053%5Cu0049%5Cu0036%5Cu0049%5Cu006a%5Cu0041%5Cu0069%5Cu0066%5Cu0056%5Cu0030%5Cu003d"></form>
+		
+
+
+<script>
+
+var SearchEnum = Object.freeze({CURRENTLOCATION: 1, DROPDOWN: 2, LOCATIONBOX: 3, BBNAME: 4});
+var x = document.getElementById("latlon");
+
+// var x1 = document.getElementById("alertText");
+$(document).ready(function() {
+
+	 $(".close").click(function(){
+	        $('#alertBox').alert('close');
+	    });
+	
+	 $("#searchButton").click(function(e) {
+		 
+		    $('html, body').animate({
+		        scrollTop: $("#bblist").offset().top
+		    }, 2000);
+		});
+	
+	 
+	// $("#NearbyBBFB").val("11");
+	 var options = {
+				url: "/BLDAHIMS/bloodbank/nearbyBB.cnt?hmode=GETAUTOCOMPLETEDATA"+"&lang="+lang,
+
+				getValue: "name",
+				requestDelay: 500,
+				list: {
+					match: {
+						enabled: true
+					},
+					onChooseEvent: function() {
+			var value = $("#txtBbname").getSelectedItemData().code;
+			//alert(value);
+			$("#searchString").val(value);
+			setSearchMode(SearchEnum.BBNAME);
+		},
+		showAnimation: {
+			type: "fade", //normal|slide|fade
+			time: 400,
+			callback: function() {}
+		},
+
+		hideAnimation: {
+			type: "slide", //normal|slide|fade
+			time: 400,
+			callback: function() {}
+		}
+		
+	 
+				}
+			};
+
+			$("#txtBbname").easyAutocomplete(options);
+			$('[name="bloodGroupType"]').val("all");
+			resetComponent("all");
+			getState(2);
+	}	
+	);
+	
+	
+function getBloodBankListByURL(url)
+{
+	
+	
+	var newUrl = '/BLDAHIMS/bloodbank/nearbyBB.cnt?hmode=' + url+"&lang="+lang;// url.split('&').pop();
+	
+	var hospCode = url.split("=").pop(); 
+	$('#searchString').val = hospCode;
+	setSearchMode(SearchEnum.BBNAME);
+	var table = setStockTable(newUrl);
+// 	if ( $.fn.dataTable.isDataTable( '#example-table' ) ) {
+//     table = $('#example-table').dataTable();   
+//     table.fnReloadAjax(newUrl);
+// 	}	
+// 	else {   
+// 		 $('#example-table').DataTable( {
+// 		        "ajax": newUrl,
+// 		        "deferRender": true,
+// 		        "fixedHeader": true,
+// 		        "responsive":true
+// 		    } );
+// 	}
+	$("#menu").hover(function(){
+	    $('.flyout').slideToggle();
+	});
+	$('html, body').animate({
+        scrollTop: $("#bblist").offset().top
+    }, 2000);
+	}
+	
+	
+function getLatLonBloodBankList(lat, lon)
+{		
+	var table;
+	var bloodGroup = $('#bloodGroup').val();
+	var bloodComponent = $('#bloodComponent').val();
+	var newUrl = "/BLDAHIMS/bloodbank/nearbyBB.cnt?hmode=GETNEARBYSTOCKDETAILS&latitude="+lat+"&longitude="+lon+'&bloodGroup='+bloodGroup+ '&bloodComponent='+ bloodComponent+"&lang="+lang;
+	setStockTable(newUrl);
+// 	if ( $.fn.dataTable.isDataTable( '#example-table' ) ) {
+//     table = $('#example-table').dataTable();
+//     var newURL = "/BLDAHIMS/bloodbank/nearbyBB.cnt?hmode=GETNEARBYSTOCKDETAILS&latitude="+lat+"&longitude="+lon+'&bloodGroup='+bloodGroup+ '&bloodComponent='+ bloodComponent;
+//     table.fnReloadAjax(newURL);
+// 	}
+// 	else {
+//     $('#example-table').DataTable( {
+//         "ajax": "/BLDAHIMS/bloodbank/nearbyBB.cnt?hmode=GETNEARBYSTOCKDETAILS&latitude="+lat+"&longitude="+lon+'&bloodGroup='+bloodGroup+ '&bloodComponent='+ bloodComponent,
+//         "deferRender": true,
+//         "fixedHeader": true,
+//         "responsive":true
+//     } );
+//    }
+}
+	
+function getLocation() {
+	var hashes = window.location.href.split('?');
+	 if(hashes.length == 1) {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError);
+    } else { 
+        x.innerHTML = "Geolocation is not supported by this browser.";
+        $('#lat').val("-1");
+        $('#lon').val("-1");
+    }
+	 }
+	 else 
+	 	{
+	 	//alert("here");
+	 	getBloodBankListByURL(hashes.pop());
+	 	 x.innerHTML = "Results as per your selection";
+	      $('#lat').val("-1");
+	      $('#lon').val("-1");
+	 	}
+   //  initAutocomplete();
+	//google.maps.event.addDomListener(window, 'load', initialize);	
+
+}
+
+function showPosition(position) {
+//     x.innerHTML = "Latitude: " + position.coords.latitude + 
+//     "<br>Longitude: " + position.coords.longitude;	
+   var lat = position.coords.latitude;
+        var lon = position.coords.longitude;
+    $('#lat').val(lat);
+    $('#lon').val(lon);
+    setSearchMode(SearchEnum.CURRENTLOCATION);
+  
+        
+	getLatLonBloodBankList(lat, lon);	
+	//geocodeLatLng(lat,lon);
+	//x.innerHTML = "Showing Blood Banks within a radius of 30KM from your current location";
+//         var img_url = "http://maps.googleapis.com/maps/api/staticmap?center="
+//         +latlon+"&zoom=14&size=400x300&sensor=false";
+//         document.getElementById("mapholder").innerHTML = "<img src='"+img_url+"'>";
+	 $('html, body').animate({
+	        scrollTop: $("#bblist").offset().top
+	    }, 2000);
+    
+}
+
+
+
+function showError(error) {
+	var txt;
+    switch(error.code) {
+        case error.PERMISSION_DENIED:
+            x.innerHTML = "User denied the request for Geolocation."
+            txt = "User denied the request for Geolocation.";
+            break;
+        case error.POSITION_UNAVAILABLE:
+            x.innerHTML = "Location information is unavailable."
+            txt = "Location information is unavailable.";
+            break;
+        case error.TIMEOUT:
+            x.innerHTML = "The request to get user location timed out."
+            txt = "The request to get user location timed out.";
+            break;
+        case error.UNKNOWN_ERROR:
+            x.innerHTML = "An unknown error occurred."
+            txt = "An unknown error occurred.";
+            break;
+    }
+//     x1.innerHTML = txt;
+    $('#lat').val("-1");
+    $('#lon').val("-1");
+}
+
+// function loadDistrictList(stateCode)
+// {
+	
+//     $('#dCode').val("-1");
+// 	$('#sCode').val(stateCode);
+// 	setSearchMode(SearchEnum.DROPDOWN);
+// 	$.getJSON("/BLDAHIMS/bloodbank/nearbyBB.cnt?hmode=GETDISTRICTLIST",{selectedStateCode:stateCode}, function(data) {
+// 	    $("#distList option").not(':first').remove(); // Remove all <option> child tags.
+// 	    console.log(data);
+// 	    $.each(data.records, function(index, item) { // Iterates through a collection
+// 	        $("#distList").append( // Append an object to the inside of the select box
+// 	            $("<option></option>") 
+// 	                .text(item.id)
+// 	                .val(item.value)
+// 	        );
+// 	    });
+// 	});	
+// }
+
+function setDistrictCode(districtCode)
+{
+	$('#dCode').val(districtCode);	
+	//alert($('#dCode').val());
+}
+
+function getAllBBList(){
+	var table;
+	
+	  var mode=document.getElementsByName("hmode")[0].value;
+	  //var Url=document.getElementsByName("url")[0].value;
+	  if(mode=="COVID"){
+		 var newUrl = '/BLDAHIMS/bloodbank/nearbyBB.cnt?hmode=GETNEARBYSTOCKDETAILS&stateCode=-1&districtCode=-1&bloodGroup=all&bloodComponent=31'+"&lang="+lang;
+	  }
+	  else{
+	var newUrl = '/BLDAHIMS/bloodbank/nearbyBB.cnt?hmode=GETNEARBYSTOCKDETAILS&stateCode=-1&districtCode=-1&bloodGroup=all&bloodComponent=11'+"&lang="+lang;
+  
+	  }
+		 //alert("MODE"+mode);
+		 //alert("URL"+Url);
+		 
+	setStockTable(newUrl);
+	x.innerHTML="Showing last 7 day update";
+	showSearchCriteria(['searchCriteriaALL','searchCriteriaComp','searchCriteriaBGText']);
+	setMandatorySearchCriteria();
+	
+}
+function setMandatorySearchCriteria(){
+	var compType=$("#bcType :selected").text();
+	var bgType=$("#bgType :selected").text();
+	var bgTypeLength=bgType.length<6?bgType.length:6;
+	var compTypeLength=compType.length<11?compType.length:11;
+	$('#componentText').attr("title",compType);
+	$('#bloodGroupText').attr("title",bgType);
+	if(compType.length>11){
+		compType=compType+"...";
+		$('#componentText').html(compType.substring(0,compTypeLength)+"...");
+		
+	}
+	else{
+		
+		$('#componentText').html(compType.substring(0,compTypeLength));
+		
+	}
+	if(bgType.length>11){
+		bgType=bgType+"...";
+		$('#bloodGroupText').html(bgType.substring(0,bgTypeLength)+"...");
+	}
+	else
+	{
+		
+			$('#bloodGroupText').html(bgType.substring(0,bgTypeLength));
+	}
+	
+}
+
+function getBloodBankList()
+{
+	
+	var stateCode = $('#sCode').val();
+	var districtCode = $('#dCode').val();
+	var bloodGroup = $('#bloodGroup').val();
+	var bloodComponent = $('#bloodComponent').val();
+	
+	if(bloodGroup == "-1" || bloodComponent == "-1")
+	{
+		alert("Please select a Blood Group and Component");
+		return;
+	}
+	else {
+	var mode = $('#searchMode').val();	
+	
+	/* if(mode == "-1" )
+	{
+		alert("Please select location to search");
+		return;
+	} */
+	if( mode == SearchEnum.DROPDOWN)
+	{
+		
+		if(stateCode==-2){
+			getAllBBList();
+		}
+		else {
+			//alert("else");
+		var table;
+		 var newUrl = '/BLDAHIMS/bloodbank/nearbyBB.cnt?hmode=GETNEARBYSTOCKDETAILS&stateCode='+stateCode+'&districtCode='+districtCode+'&bloodGroup='+bloodGroup+ '&bloodComponent='+ bloodComponent+"&lang="+lang;
+
+			 table = setStockTable(newUrl);
+		
+// 		if ( $.fn.dataTable.isDataTable( '#example-table' ) ) {
+	    
+// 	    var newUrl = '/BLDAHIMS/bloodbank/nearbyBB.cnt?hmode=GETNEARBYSTOCKDETAILS&stateCode='+stateCode+'&districtCode='+districtCode+'&bloodGroup='+bloodGroup+ '&bloodComponent='+ bloodComponent;
+// 	    table = $('#example-table').dataTable();	    
+// 	   table.fnReloadAjax(newUrl);
+	   
+// 	}	
+// 	else {
+// 		 $('#example-table').DataTable( {
+// 		        "ajax": "/BLDAHIMS/bloodbank/nearbyBB.cnt?hmode=GETNEARBYSTOCKDETAILS&stateCode="+stateCode+"&districtCode="+districtCode+'&bloodGroup='+bloodGroup+ '&bloodComponent='+ bloodComponent,
+// 		        "deferRender": true,
+// 		        "fixedHeader": true,
+// 		        "responsive":true
+// 		    } );
+	
+// 	}
+
+	
+	if (districtCode == '-1') {
+
+					showSearchCriteria([ 'searchCriteriaState',
+							'searchCriteriaComp', 'searchCriteriaBGText' ]);
+				} else {
+					showSearchCriteria([ 'searchCriteriaState',
+							'searchCriteriaDistrict', 'searchCriteriaComp',
+							'searchCriteriaBGText' ]);
+				}
+var stateText=	$("#stateCode :selected").text();
+var districtText=$("#distList :selected").text();
+
+			$("#stateText").html(trimText(stateText,7));
+			$("#districtText").html(trimText(districtText,7));
+			
+			$('#stateText').attr("title",stateText);
+			$('#districtText').attr("title",districtText);
+			
+				setMandatorySearchCriteria();
+		}
+
+				x.innerHTML = "Showing Blood Banks as per the selection from the list";
+			} 
+			
+			else if(stateCode==-2 || stateCode==-1){
+				//alert("nnnuuui");
+				var newUrl = '/BLDAHIMS/bloodbank/nearbyBB.cnt?hmode=GETNEARBYSTOCKDETAILS&stateCode='+stateCode+'&districtCode='+districtCode+'&bloodGroup='+bloodGroup+ '&bloodComponent='+ bloodComponent+"&lang="+lang;
+				
+			 table = setStockTable(newUrl);
+			}
+				else if (mode == SearchEnum.CURRENTLOCATION
+					|| mode == SearchEnum.LOCATIONBOX) {
+				setMandatorySearchCriteria();
+				
+				var lat = $('#lat').val();
+				var lon = $('#lon').val();
+				
+				getLatLonBloodBankList(lat, lon);
+				//geocodeLatLng(lat,lon);
+				x.innerHTML = "Showing Blood Banks within a radius of 30KM from the selected location";
+
+			} else if (mode == SearchEnum.BBNAME) {
+				//alert("search by bbname");
+				var searchString = $('#searchString').val();
+				//alert(searchString);
+				var table;
+              
+				var newUrl = '/BLDAHIMS/bloodbank/nearbyBB.cnt?hmode=GETNEARBYSTOCKDETAILS&hospitalCode='
+						+ searchString
+						+ '&bloodGroup='
+						+ bloodGroup
+						+ '&bloodComponent=' + bloodComponent+"&lang="+lang;
+				setStockTable(newUrl);
+				// 	if ( $.fn.dataTable.isDataTable( '#example-table' ) ) {
+				//     table = $('#example-table').dataTable();
+				//     var newUrl = '/BLDAHIMS/bloodbank/nearbyBB.cnt?hmode=GETNEARBYSTOCKDETAILS&hospitalCode=' + searchString + '&bloodGroup='+bloodGroup+ '&bloodComponent='+ bloodComponent;
+				//     table.fnReloadAjax(newUrl);
+				// 	}		
+				// 	else {
+
+				// 		 $('#example-table').DataTable( {
+				// 		        "ajax": "/BLDAHIMS/bloodbank/nearbyBB.cnt?hmode=GETNEARBYSTOCKDETAILS&hospitalCode=" +searchString + '&bloodGroup='+bloodGroup+ '&bloodComponent='+ bloodComponent,
+				// 		        "deferRender": true,
+				// 		        "fixedHeader": true,
+				// 		        "responsive": true
+				// 		    } );
+				// 	}
+				showSearchCriteria(['searchCriteriaBB','searchCriteriaComp',
+									'searchCriteriaBGText']);
+				var bbText=$("#txtBbname").val();
+				$("#bloodbankText").html(trimText(bbText,35));
+				$("#bloodbankText").attr("title",bbText);
+				setMandatorySearchCriteria();
+			}
+	
+
+		}
+
+	}
+function trimText(text,length){//To Trim text to a define value and append ... after it
+	var textLength=text.length<length?text.length:length;
+	return text.substring(0,textLength+1)+"...";
+}
+	function geocodeLatLng(lat, lon) {
+		var geocoder = new google.maps.Geocoder;
+		var latlng = {
+			lat : parseFloat(lat),
+			lng : parseFloat(lon)
+		};
+		geocoder.geocode({
+			'location' : latlng
+		}, function(results, status) {
+			if (status === google.maps.GeocoderStatus.OK) {
+				if (results[1]) {
+					console.log(results[1]);
+					var str = results[1].formatted_address;
+					x.innerHTML = "Current Location: " + str;
+					showSearchCriteria(['searchCriteriaComp',
+											'searchCriteriaBGText','searchCriteriaLocation' ]);
+					$("#locationText").html(trimText(str,40));
+					$("#locationText").attr("title",str);
+					$('#autocomplete').val(str);
+				} else {
+					window.alert('No results found');
+				}
+			} else {
+				window.alert('Please enter a proper locaiton in search box \n Geocoder failed due to: ' + status);
+			}
+		});
+	}
+
+	function initMap() {
+
+	}
+
+	var placeSearch, autocomplete;
+
+	function geoCodeAddress() {
+		var geocoder = new google.maps.Geocoder();
+		var address = document.getElementById('address').value;
+		var loc = document.getElementById('Location');
+
+		var map1 = new google.maps.Map(document.getElementById('map'), {
+			zoom : 8,
+			center : {
+				lat : -34.397,
+				lng : 150.644
+			}
+		});
+
+		geocoder.geocode({
+			'address' : address
+		}, function(results, status) {
+			if (status === google.maps.GeocoderStatus.OK) {
+				loc.innerHTML = results[0].geometry.location;
+				map1.setCenter(results[0].geometry.location);
+				map1.setZoom(15);
+				var marker = new google.maps.Marker({
+					map : map1,
+					position : results[0].geometry.location
+				});
+			} else {
+				alert('Geocode was not successful for the following reason: '
+						+ status);
+			}
+		});
+	}
+
+	var placeSearch, autocomplete;
+	var componentForm = {
+		street_number : 'short_name',
+		route : 'long_name',
+		locality : 'long_name',
+		administrative_area_level_1 : 'short_name',
+		country : 'long_name',
+		postal_code : 'short_name'
+	};
+
+	function initAutocomplete() {
+		// Create the autocomplete object, restricting the search to geographical
+		// location types.
+		autocomplete = new google.maps.places.Autocomplete(
+		/** @type {!HTMLInputElement} */
+		(document.getElementById('autocomplete')), {
+			types : [ 'geocode' ]
+		});
+
+		// When the user selects an address from the dropdown, populate the address
+		// fields in the form.
+		autocomplete.addListener('place_changed', fillInAddress);
+	}
+
+	// [START region_fillform]
+	function fillInAddress() {
+		// Get the place details from the autocomplete object.
+
+		var place = autocomplete.getPlace();
+
+		// alert(place.geometry.location.lng());
+		$('#lat').val(place.geometry.location.lat());
+		$('#lon').val(place.geometry.location.lng());
+
+		setSearchMode(SearchEnum.LOCATIONBOX);
+
+	}
+
+	function setSearchMode(mode) {
+		$('#searchMode').val(mode);
+		 //alert(mode);
+		if (mode == SearchEnum.LOCATIONBOX
+				|| mode == SearchEnum.CURRENTLOCATION) {
+			//Search by location box
+			//reset search by state
+			$('#donorAddStateCode').val("-1");
+			$('#dCode').val("-1");
+			$('#sCode').val("-1");
+			$('#searchString').val("");
+		} else if (mode == SearchEnum.DROPDOWN) {
+			$('#lat').val("-1");
+			$('#lon').val("-1");
+			$('#autocomplete').val("");
+			$('#searchString').val("");
+		} else if (mode == SearchEnum.BBNAME) {
+			$('#dCode').val("-1");
+			$('#sCode').val("-1");
+			$('#lat').val("-1");
+			$('#lon').val("-1");
+			$('#autocomplete').val("");
+		}
+	}
+	function geolocate() {
+
+	}
+	function setAddress() {
+		var stateId;
+		var distId;
+		if ($.urlParam("nearby") != null) {
+			stateId = $.urlParam("stateId");
+			$("#sCode").val($.urlParam("stateId"));
+			$("#dCode").val($.urlParam("distId"));
+			$("#searchMode").val($.urlParam("searchMode"));
+			var hashes = window.location.href.split('?');
+			getBloodBankListByURL(hashes.pop());
+			setMandatorySearchCriteria();
+			showSearchCriteria(['searchCriteriaBB','searchCriteriaComp',
+								'searchCriteriaBGText']);
+		 	 x.innerHTML = "Results as per your selection";
+		      $('#lat').val("-1");
+		      $('#lon').val("-1");
+			
+		}
+		else{
+			getAllBBList();
+		}
+
+	}
+
+	function resetComponent(value) {
+		
+		var mode=document.getElementsByName("hmode")[0].value;
+		if(mode=="COVID"){
+		$('[name="bloodComponentType"]').val("31");
+		$('#bloodGroup').val(value);
+		$('#bloodComponent').val("31");	
+		}
+		else{
+		 $('[name="bloodComponentType"]').val("11");
+		$('#bloodGroup').val(value);
+		$('#bloodComponent').val("11");	
+		}
+	}
+	function componentSelected(value) {
+		
+		$('#bloodComponent').val(value);
+		$('#componentText').val(value);
+		
+		}
+	function showSearchCriteria(searchCriteria) {
+		var elem = document.getElementsByClassName("searchCriteria");
+		for (i = 0; i < elem.length; i++) {
+			elem[i].style.display = "none";
+		}
+		for (i = 0; i < searchCriteria.length; i++) {
+			document.getElementsByClassName(searchCriteria[i])[0].style.display = "";
+		}
+	}
+	$(function() {
+		$.urlParam = function(name) {
+			var results = new RegExp('[\?&]' + name + '=([^&#]*)')
+					.exec(window.location.href);
+			if (results == null) {
+				return null;
+			} else {
+				return results[1] || 0;
+			}
+		}
+	});
+
+	// function getState(stateListType)
+	// {
+	// 	$.getJSON("/BLDAHIMS/bloodbank/nearbyBB.cnt?hmode=GETSTATELIST&statetype="+ stateListType,		
+	// 			 function(data) {
+	// 		var comboHtml = "";
+	// 		$.each(data, function(index, element) {
+	// 			$('#donorAddStateCode').append(new Option(element.label, element.value));
+	// 		});
+	// 	});
+	// }
+</script><div id="apollo-everywhere-overlay-icon" data-cy="apollo-opener-icon-new" style="position: fixed; top: 10vh; right: 0px; left: auto; z-index: 2147483647;"><template shadowrootmode="open"><div style="display: flex; align-items: center;"><button type="button" title="Toggle Apollo side panel" aria-label="Toggle Apollo side panel" style="color-scheme: initial; forced-color-adjust: initial; math-depth: initial; position: initial; position-anchor: initial; text-size-adjust: initial; accent-color: initial; appearance: initial; color: initial; font: initial; font-palette: initial; font-synthesis: initial; position-area: initial; text-orientation: initial; text-rendering: initial; text-spacing-trim: initial; -webkit-font-smoothing: initial; -webkit-locale: initial; -webkit-text-orientation: initial; -webkit-writing-mode: initial; writing-mode: initial; zoom: initial; align-content: initial; place-self: initial; alignment-baseline: initial; anchor-name: initial; anchor-scope: initial; animation-composition: initial; animation: initial; animation-trigger: initial; app-region: initial; aspect-ratio: initial; backdrop-filter: initial; backface-visibility: initial; background-blend-mode: initial; baseline-shift: initial; baseline-source: initial; block-size: initial; border-block: initial; border: initial; border-collapse: initial; border-end-end-radius: initial; border-end-start-radius: initial; border-inline: initial; border-shape: initial; border-start-end-radius: initial; border-start-start-radius: initial; inset: initial; box-decoration-break: initial; break-after: initial; break-before: initial; break-inside: initial; buffered-rendering: initial; caption-side: initial; caret-animation: initial; caret-color: initial; caret-shape: initial; clear: initial; clip: initial; clip-path: initial; clip-rule: initial; color-interpolation: initial; color-interpolation-filters: initial; color-rendering: initial; columns: initial; column-fill: initial; gap: initial; rule-break: initial; rule: initial; rule-inset: initial; rule-visibility-items: initial; column-span: initial; contain: initial; contain-intrinsic-block-size: initial; contain-intrinsic-size: initial; contain-intrinsic-inline-size: initial; container: initial; content: initial; content-visibility: initial; corner-shape: initial; corner-block-end-shape: initial; corner-block-start-shape: initial; counter-increment: initial; counter-reset: initial; counter-set: initial; cx: initial; cy: initial; d: initial; dominant-baseline: initial; dynamic-range-limit: initial; empty-cells: initial; field-sizing: initial; fill: initial; fill-opacity: initial; fill-rule: initial; filter: initial; flex: initial; flex-flow: initial; flex-line-count: initial; float: initial; flood-color: initial; flood-opacity: initial; frame-sizing: initial; grid: initial; grid-area: initial; hyphenate-character: initial; hyphenate-limit-chars: initial; hyphens: initial; image-orientation: initial; image-rendering: initial; initial-letter: initial; inline-size: initial; inset-block: initial; inset-inline: initial; interactivity: initial; interest-delay: initial; interpolate-size: initial; isolation: initial; justify-items: initial; letter-spacing: initial; lighting-color: initial; line-break: initial; list-style: initial; margin-block: initial; margin: initial; margin-inline: initial; margin-trim: initial; marker: initial; mask: initial; mask-type: initial; math-shift: initial; math-style: initial; max-block-size: initial; max-height: initial; max-inline-size: initial; max-width: initial; min-block-size: initial; min-height: initial; min-inline-size: initial; min-width: initial; mix-blend-mode: initial; object-fit: initial; object-position: initial; object-view-box: initial; offset: initial; opacity: initial; order: initial; orphans: initial; outline: initial; outline-offset: initial; overflow-anchor: initial; overflow-block: initial; overflow-clip-margin: initial; overflow-inline: initial; overflow-wrap: initial; overflow: initial; overlay: initial; overscroll-behavior-block: initial; overscroll-behavior-inline: initial; overscroll-behavior: initial; padding-block: initial; padding: initial; padding-inline: initial; page: initial; page-margin-safety: initial; page-orientation: initial; paint-order: initial; perspective: initial; perspective-origin: initial; pointer-events: initial; position-try: initial; position-visibility: initial; print-color-adjust: initial; quotes: initial; r: initial; reading-flow: initial; reading-order: initial; resize: initial; rotate: initial; ruby-align: initial; ruby-overhang: initial; ruby-position: initial; rule-overlap: initial; rx: initial; ry: initial; scale: initial; scroll-axis-lock: initial; scroll-behavior: initial; scroll-initial-target: initial; scroll-margin-block: initial; scroll-margin: initial; scroll-margin-inline: initial; scroll-marker-group: initial; scroll-padding-block: initial; scroll-padding: initial; scroll-padding-inline: initial; scroll-snap-align: initial; scroll-snap-stop: initial; scroll-snap-type: initial; scroll-target-group: initial; scroll-timeline: initial; scrollbar-color: initial; scrollbar-gutter: initial; scrollbar-width: initial; shape-image-threshold: initial; shape-margin: initial; shape-outside: initial; shape-rendering: initial; size: initial; speak: initial; stop-color: initial; stop-opacity: initial; stroke: initial; stroke-dasharray: initial; stroke-dashoffset: initial; stroke-linecap: initial; stroke-linejoin: initial; stroke-miterlimit: initial; stroke-opacity: initial; stroke-width: initial; tab-size: initial; table-layout: initial; text-align: initial; text-align-last: initial; text-anchor: initial; text-autospace: initial; text-box: initial; text-combine-upright: initial; text-decoration: initial; text-decoration-inset: initial; text-decoration-skip-ink: initial; text-emphasis: initial; text-emphasis-position: initial; text-fit: initial; text-indent: initial; text-justify: initial; text-overflow: initial; text-shadow: initial; text-transform: initial; text-underline-offset: initial; text-underline-position: initial; text-wrap: initial; timeline-scope: initial; timeline-trigger: initial; touch-action: initial; transform: initial; transform-box: initial; transform-origin: initial; transform-style: initial; transition: initial; translate: initial; trigger-scope: initial; user-select: initial; vector-effect: initial; vertical-align: initial; view-timeline: initial; view-transition-class: initial; view-transition-group: initial; view-transition-name: initial; view-transition-scope: initial; visibility: initial; border-spacing: initial; -webkit-box-align: initial; -webkit-box-decoration-break: initial; -webkit-box-direction: initial; -webkit-box-flex: initial; -webkit-box-ordinal-group: initial; -webkit-box-orient: initial; -webkit-box-pack: initial; -webkit-box-reflect: initial; -webkit-line-break: initial; -webkit-line-clamp: initial; -webkit-mask-box-image: initial; -webkit-rtl-ordering: initial; -webkit-ruby-position: initial; -webkit-tap-highlight-color: initial; -webkit-text-combine: initial; -webkit-text-decorations-in-effect: initial; -webkit-text-fill-color: initial; -webkit-text-security: initial; -webkit-text-stroke: initial; -webkit-user-drag: initial; white-space-collapse: initial; widows: initial; will-change: initial; window-drag: initial; word-break: initial; word-spacing: initial; x: initial; y: initial; z-index: initial; box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 40px; height: 48px; border-radius: 8px 0px 0px 8px; background: rgb(47, 47, 39); box-shadow: rgba(0, 0, 0, 0.25) 0px 2px 8px; cursor: pointer;"><img alt="" draggable="false" src="chrome-extension://alhgpfoeiimagjlnfekdhkjlkiomcapa/img/plk5o_rNdM_new-apollo-iconb15no.svg" style="display: block; width: 40px; height: 40px; pointer-events: none;"></button><button type="button" title="Drag Apollo icon" aria-label="Drag Apollo icon" data-cy="draggable-extension-icon" style="color-scheme: initial; forced-color-adjust: initial; math-depth: initial; position: initial; position-anchor: initial; text-size-adjust: initial; accent-color: initial; appearance: initial; color: initial; font: initial; font-palette: initial; font-synthesis: initial; position-area: initial; text-orientation: initial; text-rendering: initial; text-spacing-trim: initial; -webkit-font-smoothing: initial; -webkit-locale: initial; -webkit-text-orientation: initial; -webkit-writing-mode: initial; writing-mode: initial; zoom: initial; place-content: initial; place-items: initial; place-self: initial; alignment-baseline: initial; anchor-name: initial; anchor-scope: initial; animation-composition: initial; animation: initial; animation-trigger: initial; app-region: initial; aspect-ratio: initial; backdrop-filter: initial; backface-visibility: initial; background-blend-mode: initial; baseline-shift: initial; baseline-source: initial; block-size: initial; border-block: initial; border-bottom: initial; border-radius: initial; border-collapse: initial; border-end-end-radius: initial; border-end-start-radius: initial; border-image: initial; border-inline: initial; border-shape: initial; border-start-end-radius: initial; border-start-start-radius: initial; border-top: initial; inset: initial; box-decoration-break: initial; box-shadow: initial; break-after: initial; break-before: initial; break-inside: initial; buffered-rendering: initial; caption-side: initial; caret-animation: initial; caret-color: initial; caret-shape: initial; clear: initial; clip: initial; clip-path: initial; clip-rule: initial; color-interpolation: initial; color-interpolation-filters: initial; color-rendering: initial; columns: initial; column-fill: initial; gap: initial; rule-break: initial; rule: initial; rule-inset: initial; rule-visibility-items: initial; column-span: initial; contain: initial; contain-intrinsic-block-size: initial; contain-intrinsic-size: initial; contain-intrinsic-inline-size: initial; container: initial; content: initial; content-visibility: initial; corner-shape: initial; corner-block-end-shape: initial; corner-block-start-shape: initial; counter-increment: initial; counter-reset: initial; counter-set: initial; cx: initial; cy: initial; d: initial; dominant-baseline: initial; dynamic-range-limit: initial; empty-cells: initial; field-sizing: initial; fill: initial; fill-opacity: initial; fill-rule: initial; filter: initial; flex: initial; flex-flow: initial; flex-line-count: initial; float: initial; flood-color: initial; flood-opacity: initial; frame-sizing: initial; grid: initial; grid-area: initial; hyphenate-character: initial; hyphenate-limit-chars: initial; hyphens: initial; image-orientation: initial; image-rendering: initial; initial-letter: initial; inline-size: initial; inset-block: initial; inset-inline: initial; interactivity: initial; interest-delay: initial; interpolate-size: initial; isolation: initial; letter-spacing: initial; lighting-color: initial; line-break: initial; list-style: initial; margin-block: initial; margin: initial; margin-inline: initial; margin-trim: initial; marker: initial; mask: initial; mask-type: initial; math-shift: initial; math-style: initial; max-block-size: initial; max-height: initial; max-inline-size: initial; max-width: initial; min-block-size: initial; min-height: initial; min-inline-size: initial; min-width: initial; mix-blend-mode: initial; object-fit: initial; object-position: initial; object-view-box: initial; offset: initial; opacity: initial; order: initial; orphans: initial; outline: initial; outline-offset: initial; overflow-anchor: initial; overflow-block: initial; overflow-clip-margin: initial; overflow-inline: initial; overflow-wrap: initial; overlay: initial; overscroll-behavior-block: initial; overscroll-behavior-inline: initial; overscroll-behavior: initial; padding-block: initial; padding: initial; padding-inline: initial; page: initial; page-margin-safety: initial; page-orientation: initial; paint-order: initial; perspective: initial; perspective-origin: initial; pointer-events: initial; position-try: initial; position-visibility: initial; print-color-adjust: initial; quotes: initial; r: initial; reading-flow: initial; reading-order: initial; resize: initial; rotate: initial; ruby-align: initial; ruby-overhang: initial; ruby-position: initial; rule-overlap: initial; rx: initial; ry: initial; scale: initial; scroll-axis-lock: initial; scroll-behavior: initial; scroll-initial-target: initial; scroll-margin-block: initial; scroll-margin: initial; scroll-margin-inline: initial; scroll-marker-group: initial; scroll-padding-block: initial; scroll-padding: initial; scroll-padding-inline: initial; scroll-snap-align: initial; scroll-snap-stop: initial; scroll-snap-type: initial; scroll-target-group: initial; scroll-timeline: initial; scrollbar-color: initial; scrollbar-gutter: initial; scrollbar-width: initial; shape-image-threshold: initial; shape-margin: initial; shape-outside: initial; shape-rendering: initial; size: initial; speak: initial; stop-color: initial; stop-opacity: initial; stroke: initial; stroke-dasharray: initial; stroke-dashoffset: initial; stroke-linecap: initial; stroke-linejoin: initial; stroke-miterlimit: initial; stroke-opacity: initial; stroke-width: initial; tab-size: initial; table-layout: initial; text-align: initial; text-align-last: initial; text-anchor: initial; text-autospace: initial; text-box: initial; text-combine-upright: initial; text-decoration: initial; text-decoration-inset: initial; text-decoration-skip-ink: initial; text-emphasis: initial; text-emphasis-position: initial; text-fit: initial; text-indent: initial; text-justify: initial; text-overflow: initial; text-shadow: initial; text-transform: initial; text-underline-offset: initial; text-underline-position: initial; text-wrap: initial; timeline-scope: initial; timeline-trigger: initial; touch-action: initial; transform: initial; transform-box: initial; transform-origin: initial; transform-style: initial; translate: initial; trigger-scope: initial; user-select: initial; vector-effect: initial; vertical-align: initial; view-timeline: initial; view-transition-class: initial; view-transition-group: initial; view-transition-name: initial; view-transition-scope: initial; visibility: initial; border-spacing: initial; -webkit-box-align: initial; -webkit-box-decoration-break: initial; -webkit-box-direction: initial; -webkit-box-flex: initial; -webkit-box-ordinal-group: initial; -webkit-box-orient: initial; -webkit-box-pack: initial; -webkit-box-reflect: initial; -webkit-line-break: initial; -webkit-line-clamp: initial; -webkit-mask-box-image: initial; -webkit-rtl-ordering: initial; -webkit-ruby-position: initial; -webkit-tap-highlight-color: initial; -webkit-text-combine: initial; -webkit-text-decorations-in-effect: initial; -webkit-text-fill-color: initial; -webkit-text-security: initial; -webkit-text-stroke: initial; -webkit-user-drag: initial; white-space-collapse: initial; widows: initial; will-change: initial; window-drag: initial; word-break: initial; word-spacing: initial; x: initial; y: initial; z-index: initial; box-sizing: border-box; display: block; width: 0px; height: 48px; overflow: hidden; border-left: 1px solid rgba(255, 255, 255, 0.2); border-right: 1px solid rgba(255, 255, 255, 0.2); background: url(&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgZmlsbD0ibm9uZSIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSIjOTc5NDkwIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik02LjQ1OCA1YTEuNjY3IDEuNjY3IDAgMSAwIDMuMzM0IDAgMS42NjcgMS42NjcgMCAwIDAtMy4zMzQgMG0wIDdhMS42NjcgMS42NjcgMCAxIDAgMy4zMzQgMCAxLjY2NyAxLjY2NyAwIDAgMC0zLjMzNCAwbTEuNjY3IDguNjY3YTEuNjY3IDEuNjY3IDAgMSAxIDAtMy4zMzQgMS42NjcgMS42NjcgMCAwIDEgMCAzLjMzNE0xNC4yMDggNWExLjY2NyAxLjY2NyAwIDEgMCAzLjMzMyAwIDEuNjY3IDEuNjY3IDAgMCAwLTMuMzMzIDBtMCA3YTEuNjY3IDEuNjY3IDAgMSAwIDMuMzMzIDAgMS42NjcgMS42NjcgMCAwIDAtMy4zMzMgMG0xLjY2NyA4LjY2N2ExLjY2NyAxLjY2NyAwIDEgMSAwLTMuMzMzIDEuNjY3IDEuNjY3IDAgMCAxIDAgMy4zMzMiIGNsaXAtcnVsZT0iZXZlbm9kZCIvPjwvc3ZnPg==&quot;) center center no-repeat rgb(47, 47, 39); cursor: grab; transition: width 0.2s;"></button></div></template></div></body></html>

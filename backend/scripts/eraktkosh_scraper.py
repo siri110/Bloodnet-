@@ -185,11 +185,22 @@ def parse_stock_html(
     for table in parser.tables:
         if len(table) < 2:
             continue
-        header = [h.lower() for h in table[0]]
-        # Match tables that look like e-RaktKosh blood bank stock listings.
-        has_bank = any("blood bank" in h or "centre" in h or "hospital" in h for h in header)
-        has_avail = any("availability" in h or "available" in h or "stock" in h for h in header)
-        if not (has_bank and has_avail):
+        # Some DataTables exports render the column labels in the last (tfoot) row.
+        first_lower = [h.lower() for h in table[0]]
+        last_lower = [h.lower() for h in table[-1]]
+
+        def _is_stock_header(cells: list[str]) -> bool:
+            has_bank = any("blood bank" in h or "centre" in h or "hospital" in h for h in cells)
+            has_avail = any("availability" in h or "available" in h or "stock" in h for h in cells)
+            return has_bank and has_avail
+
+        if _is_stock_header(first_lower):
+            header = first_lower
+            data_rows = table[1:]
+        elif _is_stock_header(last_lower):
+            header = last_lower
+            data_rows = table[:-1]
+        else:
             continue
 
         bank_idx = next(
@@ -203,7 +214,7 @@ def parse_stock_html(
         type_idx = next((i for i, h in enumerate(header) if "type" in h or "component" in h), None)
         city_idx = next((i for i, h in enumerate(header) if "city" in h or "district" in h), None)
 
-        for row in table[1:]:
+        for row in data_rows:
             if len(row) <= max(bank_idx, avail_idx):
                 continue
             raw_bank = row[bank_idx].strip()

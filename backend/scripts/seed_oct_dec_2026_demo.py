@@ -164,12 +164,33 @@ def main() -> int:
                 remaining -= units
         db.add_all(issue_rows)
 
-        # Wastage: 4 units total across Oct–Dec 2026 (within the requested 3–5 units)
+        # Wastage: realistic 6-month trend (Jul–Dec 2026) showing noticeable
+        # wastage so the dashboard highlights wastage reduction opportunities.
         wastage_entries = [
-            (2026, 10, 18, "BLR-VIC", TransactionType.EXPIRE.value, "O+", "platelets", 1),
-            (2026, 11, 14, "BLR-KIO", TransactionType.EXPIRE.value, "B+", "platelets", 1),
-            (2026, 12, 9, "BLR-RBC", TransactionType.DISCARD.value, "A+", "prbc", 1),
-            (2026, 12, 21, "BLR-ARV", TransactionType.EXPIRE.value, "O+", "platelets", 1),
+            # Jul 2026 (19 units)
+            (2026, 7, 6, "BLR-VIC", TransactionType.EXPIRE.value, "O+", "platelets", 7),
+            (2026, 7, 17, "BLR-KIO", TransactionType.EXPIRE.value, "B+", "platelets", 6),
+            (2026, 7, 25, "BLR-RBC", TransactionType.DISCARD.value, "A+", "prbc", 6),
+            # Aug 2026 (24 units)
+            (2026, 8, 5, "BLR-VIC", TransactionType.EXPIRE.value, "O+", "platelets", 9),
+            (2026, 8, 16, "BLR-MSR", TransactionType.DISCARD.value, "AB+", "whole_blood", 7),
+            (2026, 8, 24, "BLR-JIC", TransactionType.EXPIRE.value, "B+", "platelets", 8),
+            # Sep 2026 (29 units)
+            (2026, 9, 4, "BLR-KIO", TransactionType.EXPIRE.value, "O+", "platelets", 11),
+            (2026, 9, 14, "BLR-ABR", TransactionType.EXPIRE.value, "A+", "platelets", 9),
+            (2026, 9, 26, "BLR-IRC", TransactionType.DISCARD.value, "B+", "prbc", 9),
+            # Oct 2026 (32 units)
+            (2026, 10, 7, "BLR-VIC", TransactionType.EXPIRE.value, "O+", "platelets", 12),
+            (2026, 10, 18, "BLR-KIO", TransactionType.EXPIRE.value, "B+", "platelets", 11),
+            (2026, 10, 27, "BLR-FBR", TransactionType.DISCARD.value, "A+", "whole_blood", 9),
+            # Nov 2026 (27 units)
+            (2026, 11, 6, "BLR-JVB", TransactionType.EXPIRE.value, "O+", "platelets", 10),
+            (2026, 11, 14, "BLR-KIO", TransactionType.EXPIRE.value, "B+", "platelets", 9),
+            (2026, 11, 25, "BLR-SHJ", TransactionType.DISCARD.value, "AB+", "prbc", 8),
+            # Dec 2026 (22 units)
+            (2026, 12, 9, "BLR-RBC", TransactionType.DISCARD.value, "A+", "prbc", 8),
+            (2026, 12, 16, "BLR-NIM", TransactionType.EXPIRE.value, "B+", "platelets", 7),
+            (2026, 12, 21, "BLR-ARV", TransactionType.EXPIRE.value, "O+", "platelets", 7),
         ]
         for year, month, day, code, tx_type, bg, comp, units in wastage_entries:
             fac = by_code.get(code, hospitals[0])
